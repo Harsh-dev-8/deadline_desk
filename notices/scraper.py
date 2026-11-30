@@ -1,7 +1,11 @@
-from datetime import datetime
+from datetime import date,datetime
 from bs4 import BeautifulSoup
-from datetime import date
+import requests
 
+ANNOUNCEMENTS_URL = "https://www.ignou.ac.in/announcements/0?nav=6"
+headers = {"User-Agent": "deadlineDesk (student project)"}
+
+# Scraper for notices
 def parse_notices(html_text: str) -> list[dict[str,str | date]]:
     soup = BeautifulSoup(html_text, "html5lib")
 
@@ -12,7 +16,7 @@ def parse_notices(html_text: str) -> list[dict[str,str | date]]:
     if tbody is None:
         raise ValueError("tbody not found, IGNOU page layout may have changed")
 
-    notices = []
+    notices: list[dict[str,str | date]] = []
     for position, tr in enumerate(tbody.find_all("tr", recursive=False), start=1):
         cells = tr.find_all("td", recursive=False)
         if len(cells) != 4:
@@ -41,3 +45,26 @@ def parse_notices(html_text: str) -> list[dict[str,str | date]]:
         })
 
     return notices
+ 
+# Live Fetch
+def fetch_page_text() -> str:
+    try:
+        res = requests.get(ANNOUNCEMENTS_URL, headers=headers, timeout=(5,60))
+        res.raise_for_status()
+    except requests.RequestException as e:
+        raise RuntimeError(f"Could not fetch IGNOU announcements: {e}") from e
+
+    res.encoding = "utf-8"
+    return res.text
+
+
+
+
+
+
+
+
+
+
+
+

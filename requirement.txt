@@ -1,6 +1,8 @@
 asgiref==3.13.0
 beautifulsoup4==4.15.0
 bs4==0.0.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
 Django==6.1.2
 django-cors-headers==4.9.0
 django-rest-framework==0.1.0
@@ -11,12 +13,15 @@ djangorestframework-stubs==3.18.2
 djangorestframework_simplejwt==5.5.1
 dotenv==0.9.9
 html5lib==1.1
+idna==3.20
 psycopg==3.3.6
 PyJWT==2.15.1
 python-dotenv==1.2.4
+requests==2.34.2
 six==1.17.0
 soupsieve==4.1
 sqlparse==0.6.0
 types-PyYAML==6.0.12.20261103
 typing_extensions==4.16.0
+urllib3==2.8.0
 webencodings==0.6.1
