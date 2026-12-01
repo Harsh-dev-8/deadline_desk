@@ -2,8 +2,8 @@ from datetime import date,datetime
 from bs4 import BeautifulSoup
 import requests
 
-ANNOUNCEMENTS_URL = "https://www.ignou.ac.in/announcements/0?nav=6"
-headers = {"User-Agent": "deadlineDesk (student project)"}
+ANNOUNCEMENTS_URL: str = "https://www.ignou.ac.in/announcements/0?nav=6"
+headers: dict[str,str] = {"User-Agent": "deadlineDesk (student project)"}
 
 # Scraper for notices
 def parse_notices(html_text: str) -> list[dict[str,str | date]]:

@@ -3,12 +3,14 @@ from notices.scraper import parse_notices, fetch_page_text
 from notices.models import Notice
 from typing import override
 
+IMPORTANT_ISSUER_ENDINGS: tuple[str,str] = ("(SED)", "(SRD)")
+
 # command for fetching ignou notices 
 class Command(BaseCommand):
     @override
     def handle(self,*args,**options) -> None:
-        new = 0             
-        existing = 0        
+        new: int = 0             
+        existing: int = 0        
 
         try:
             html_text = fetch_page_text()
@@ -27,7 +29,9 @@ class Command(BaseCommand):
                     defaults = {"issuer": each_notice['issuer'],
                               "category": each_notice['category'],
                               "title": each_notice['title'],
-                              "posted_on": each_notice['posted_on']})
+                              "posted_on": each_notice['posted_on'],
+                              "is_important": each_notice['issuer'].endswith(IMPORTANT_ISSUER_ENDINGS)
+                                })
             if created:                                                    # check if  notices that already exist or not
                 new += 1
             else:
