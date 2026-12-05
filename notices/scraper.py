@@ -56,15 +56,3 @@ def fetch_page_text() -> str:
 
     res.encoding = "utf-8"
     return res.text
-
-
-
-
-
-
-
-
-
-
-
-

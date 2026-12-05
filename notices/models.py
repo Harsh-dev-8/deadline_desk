@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date
 from typing import ClassVar, override
 from django.db import models
 
@@ -19,7 +19,7 @@ class Notice(models.Model):
         max_length=500
     )
 
-    posted_on: models.DateField[datetime, datetime] = models.DateTimeField()
+    posted_on: models.DateField[date, date] = models.DateField()
 
     is_important: models.BooleanField[bool, bool] = models.BooleanField(
         default=False
