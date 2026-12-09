@@ -1,8 +1,6 @@
 from django.urls import path
 from . import views
 
-
 urlpatterns = [
-    path('safeEndpoint/', views.SafeEndpoint.as_view())
-
+    path('notice/', views.NoticeAPIView.as_view())
 ]

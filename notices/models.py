@@ -6,7 +6,7 @@ class Notice(models.Model):
     notice_id: models.CharField[str, str] = models.CharField(
         max_length=50,
         unique=True
-    )
+   )
     issuer: models.CharField[str, str] = models.CharField(
         max_length=200
     )
@@ -22,6 +22,9 @@ class Notice(models.Model):
     posted_on: models.DateField[date, date] = models.DateField()
 
     is_important: models.BooleanField[bool, bool] = models.BooleanField(
+        default=False
+    )
+    alert_sent: models.BooleanField[bool, bool] = models.BooleanField(
         default=False
     )
 
