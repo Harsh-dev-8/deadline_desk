@@ -1,0 +1,97 @@
+.vq-not-found {
+  --vq-ink: #101a32;
+  --vq-muted: #647087;
+  --vq-blue: #1769e8;
+  --vq-cyan: #22c6d8;
+  --vq-soft: #f4f8ff;
+
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(115deg, #f7fbff 0%, #eef5ff 52%, #f8fcff 100%);
+  color: var(--vq-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+.vq-not-found * {
+  box-sizing: border-box;
+}
+
+.vq-not-found :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vq-not-found-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 420px;
+}
+
+.vq-not-found-code {
+  font-size: clamp(80px, 14vw, 140px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(140deg, var(--vq-blue), var(--vq-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+
+.vq-not-found-card h1 {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.vq-not-found-card p {
+  margin: 0 0 30px;
+  color: var(--vq-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.vq-not-found-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border: none;
+  border-radius: 5px;
+  background: var(--vq-blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(23, 105, 232, 0.2);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.vq-not-found-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 30px rgba(23, 105, 232, 0.27);
+}
+
+.vq-not-found-home-link {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--vq-muted);
+}
+
+.vq-not-found-home-link a {
+  color: var(--vq-blue);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.vq-not-found-home-link a:hover {
+  color: var(--vq-cyan);
+}

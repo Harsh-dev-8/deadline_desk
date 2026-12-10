@@ -1,0 +1,496 @@
+/* ==========================================================================
+   DeadlineDesk — Dashboard page
+   Design tokens mirror Header.jsx, signIn.css, and register.css.
+   All classes are prefixed `dd-dashboard` to avoid collisions.
+   ========================================================================== */
+
+.dd-dashboard {
+  --dd-blue: #1769e8;
+  --dd-cyan: #22c6d8;
+  --dd-ink: #101a32;
+  --dd-text: #26344c;
+  --dd-text-soft: #4d5b71;
+  --dd-text-muted: #7a879b;
+  --dd-border: #e8eef7;
+  --dd-field-border: #d3deee;
+  --dd-surface: #f5f8fd;
+  --dd-hover: #f0f6ff;
+
+  flex: 1;
+  padding: clamp(28px, 4vw, 48px) 0 64px;
+  background: var(--dd-surface);
+  color: var(--dd-ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dd-dashboard,
+.dd-dashboard *,
+.dd-dashboard *::before,
+.dd-dashboard *::after {
+  box-sizing: border-box;
+}
+
+.dd-dashboard__container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   Header bar
+   -------------------------------------------------------------------------- */
+
+.dd-dashboard__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.dd-dashboard__title {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--dd-ink);
+}
+
+.dd-dashboard__subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--dd-text-soft);
+}
+
+.dd-dashboard__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dd-dashboard__count {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--dd-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dd-text-soft);
+  box-shadow: 0 4px 12px rgba(19, 48, 89, 0.04);
+}
+
+.dd-dashboard__refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--dd-field-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dd-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.dd-dashboard__refresh-btn:hover:not(:disabled) {
+  border-color: var(--dd-blue);
+  background: var(--dd-hover);
+  color: var(--dd-blue);
+}
+
+.dd-dashboard__refresh-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Card & Toolbar
+   -------------------------------------------------------------------------- */
+
+.dd-dashboard__card {
+  border: 1px solid var(--dd-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(19, 48, 89, 0.08);
+  overflow: hidden;
+}
+
+.dd-dashboard__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--dd-border);
+  background: #fff;
+}
+
+.dd-dashboard__search {
+  flex: 1 1 260px;
+  max-width: 380px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--dd-field-border);
+  border-radius: 8px;
+  background: #f8fbff;
+  color: var(--dd-ink);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.dd-dashboard__search::placeholder {
+  color: var(--dd-text-muted);
+}
+
+.dd-dashboard__search:focus {
+  border-color: var(--dd-blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(23, 105, 232, 0.12);
+}
+
+.dd-dashboard__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dd-dashboard__filter-btn {
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid var(--dd-field-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dd-text-soft);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.dd-dashboard__filter-btn:hover {
+  border-color: var(--dd-blue);
+  color: var(--dd-blue);
+}
+
+.dd-dashboard__filter-btn.is-active {
+  border-color: var(--dd-blue);
+  background: var(--dd-blue);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Table
+   -------------------------------------------------------------------------- */
+
+.dd-dashboard__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dd-dashboard__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 720px;
+}
+
+.dd-dashboard__col--index {
+  width: 68px;
+}
+
+.dd-dashboard__col--issuer {
+  width: 23%;
+}
+
+.dd-dashboard__col--category {
+  width: 15%;
+}
+
+.dd-dashboard__col--posted_on {
+  width: 15%;
+}
+
+.dd-dashboard__th {
+  padding: 14px 24px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dd-text-soft);
+  background: #f8fbff;
+  border-bottom: 1px solid var(--dd-border);
+  white-space: nowrap;
+}
+
+.dd-dashboard__tr {
+  border-bottom: 1px solid var(--dd-border);
+  transition: background 0.15s ease;
+}
+
+.dd-dashboard__tr:last-child {
+  border-bottom: none;
+}
+
+.dd-dashboard__tr:nth-child(even) {
+  background: #fbfdff;
+}
+
+.dd-dashboard__tr:hover {
+  background: var(--dd-hover);
+}
+
+.dd-dashboard__td {
+  padding: 16px 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dd-text);
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+.dd-dashboard__th--index,
+.dd-dashboard__td--index {
+  padding-right: 12px;
+  text-align: center;
+}
+
+.dd-dashboard__td--index {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dd-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dd-dashboard__td--title {
+  font-weight: 600;
+  color: var(--dd-ink);
+}
+
+.dd-dashboard__td--issuer {
+  font-size: 13px;
+  color: var(--dd-text-soft);
+}
+
+.dd-dashboard__td--posted_on {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dd-text-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Category badge */
+
+.dd-dashboard__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eef4ff;
+  color: #1769e8;
+}
+
+.dd-dashboard__badge--notification {
+  background: #e9f9fb;
+  color: #0e7c8b;
+}
+
+.dd-dashboard__badge--announcement {
+  background: #eef4ff;
+  color: #1769e8;
+}
+
+.dd-dashboard__badge--mediarelease {
+  background: #f3f0ff;
+  color: #5b3fd6;
+}
+
+/* State rows */
+
+.dd-dashboard__state {
+  padding: 56px 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--dd-text-muted);
+}
+
+.dd-dashboard__state--error {
+  color: #b91c1c;
+}
+
+.dd-dashboard__state-action {
+  margin-top: 12px;
+}
+
+.dd-dashboard__spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  border: 2px solid var(--dd-field-border);
+  border-top-color: var(--dd-blue);
+  border-radius: 50%;
+  animation: dd-spin 0.75s linear infinite;
+}
+
+@keyframes dd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pagination
+   -------------------------------------------------------------------------- */
+
+.dd-dashboard__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--dd-border);
+  background: #f8fbff;
+}
+
+.dd-dashboard__page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dd-dashboard__page-info {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dd-text-soft);
+}
+
+.dd-dashboard__page-select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--dd-field-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dd-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.dd-dashboard__page-select:hover:not(:disabled) {
+  border-color: var(--dd-blue);
+  background: var(--dd-hover);
+  color: var(--dd-blue);
+}
+
+.dd-dashboard__page-select:focus {
+  outline: none;
+  border-color: var(--dd-blue);
+  box-shadow: 0 0 0 3px rgba(23, 105, 232, 0.12);
+}
+
+.dd-dashboard__page-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dd-dashboard__page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dd-dashboard__page-btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--dd-field-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dd-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.dd-dashboard__page-btn:hover:not(:disabled) {
+  border-color: var(--dd-blue);
+  background: var(--dd-hover);
+  color: var(--dd-blue);
+}
+
+.dd-dashboard__page-btn.is-active {
+  border-color: var(--dd-blue);
+  background: var(--dd-blue);
+  color: #fff;
+  cursor: default;
+}
+
+.dd-dashboard__page-btn:disabled:not(.is-active) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dd-dashboard__page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dd-text-muted);
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .dd-dashboard__container {
+    width: calc(100% - 34px);
+  }
+
+  .dd-dashboard__toolbar {
+    padding: 14px 16px;
+  }
+
+  .dd-dashboard__search {
+    max-width: 100%;
+  }
+
+  .dd-dashboard__th,
+  .dd-dashboard__td {
+    padding: 14px 16px;
+  }
+
+  .dd-dashboard__pagination {
+    padding: 14px 16px;
+  }
+}
