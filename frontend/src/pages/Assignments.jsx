@@ -1,5 +1,2 @@
-function Assignments() {
-  return <h1>Hello World</h1>;
-}
-
-export default Assignments;
+import React from "react";
+export default function Assignments() { return <div>Assignments</div>; }

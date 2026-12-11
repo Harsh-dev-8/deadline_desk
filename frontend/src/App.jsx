@@ -4,7 +4,7 @@ import Home from "./components/Home";
 import Footer from "./components/Footer";
 import tokenStore from "./scripts/tokenStore";
 import SignIn from "./pages/SignIn";
-import Register from "./pages/Register";
+import VerifyMagicLink from "./pages/VerifyMagicLink";
 import Assignments from "./pages/Assignments";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./components/NotFound";
@@ -32,7 +32,7 @@ function AppRoutes() {
           <Route path="/" element={<Home />} />
           <Route path="/assignments" element={<Assignments />} />
           <Route path="/signin" element={<SignIn />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/verify-magic-link" element={<VerifyMagicLink />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>

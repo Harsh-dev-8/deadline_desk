@@ -217,6 +217,20 @@
   box-shadow: 0 2px 8px rgba(192, 57, 43, 0.1);
 }
 
+/* Success message */
+.dd-signin__message {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #b7e4c7;
+  border-radius: 8px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.45;
+  box-shadow: 0 2px 8px rgba(22, 101, 52, 0.1);
+}
+
 .dd-signin__form {
   display: grid;
   gap: 20px;
@@ -308,32 +322,6 @@
   outline-offset: 1px;
 }
 
-/* Remember me */
-
-.dd-signin__remember {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  color: var(--dd-text-soft);
-  font-size: 13px;
-  font-weight: 550;
-  cursor: pointer;
-}
-
-.dd-signin__checkbox {
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: var(--dd-blue);
-  cursor: pointer;
-}
-
-.dd-signin__checkbox:focus-visible {
-  outline: 2px solid var(--dd-blue);
-  outline-offset: 2px;
-}
-
 /* Submit button */
 
 .dd-signin__submit {
@@ -369,6 +357,26 @@
 .dd-signin__submit:focus-visible {
   outline: 2px solid var(--dd-blue);
   outline-offset: 3px;
+}
+
+/* Loading state */
+.dd-signin__submit.is-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+.dd-signin__submit.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: dd-signin-spin 0.7s linear infinite;
+}
+@keyframes dd-signin-spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Footer links */
@@ -544,4 +552,82 @@
   .dd-signin__submit:active {
     transform: none;
   }
+}
+
+.dd-signin__google {
+  width: 100%;
+  padding: 12px 16px;
+  margin-top: 12px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  background: #fff;
+  color: #3c4043;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dd-signin__google {
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.dd-signin__google:hover {
+  background-color: #f7f8f8;
+  box-shadow: 0 1px 2px rgba(0,0,0,.1);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   Verify Magic Link
+   ============================================================ */
+.dd-verify {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--dd-bg, #f8f9fa);
+}
+
+.dd-verify__card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.dd-verify__spinner {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border: 4px solid var(--dd-field-border, #e0e0e0);
+  border-top-color: var(--dd-primary, #2563eb);
+  border-radius: 50%;
+  animation: dd-verify-spin 1s linear infinite;
+}
+
+@keyframes dd-verify-spin {
+  to { transform: rotate(360deg); }
+}
+
+.dd-verify__card p {
+  margin: 0 0 12px;
+  color: var(--dd-text, #1f2937);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.dd-verify__error {
+  color: #c0392b;
+  background: #fef5f5;
+  border: 1px solid #f5c2c7;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
 }

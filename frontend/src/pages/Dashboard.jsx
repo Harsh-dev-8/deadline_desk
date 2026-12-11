@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import baseUrl from "../scripts/baseUrl";
 import tokenStore from "../scripts/tokenStore";
+import { requestNotices } from "../features/notices/api/noticesApi";
 import "../css/dashboard.css";
 
 const COLUMNS = [
@@ -119,40 +120,6 @@ function getPaginationPages(currentPage, totalPages) {
     "ellipsis-right",
     totalPages,
   ];
-}
-
-async function requestNotices(url, signal) {
-  const token = tokenStore.getAccessToken();
-  const headers = token ? { Authorization: `Bearer ${token}` } : {};
-  const res = await fetch(resolveNoticeUrl(url), { headers, signal });
-  if (!res.ok) {
-    throw new Error(`Failed to load notices (${res.status})`);
-  }
-  const data = await res.json();
-  if (Array.isArray(data)) {
-    return {
-      results: data,
-      count: data.length,
-      next: null,
-      previous: null,
-      usesLimitOffset: false,
-    };
-  }
-  const results = Array.isArray(data?.results) ? data.results : [];
-  const next = data?.next || null;
-  const previous = data?.previous || null;
-  const nextParams = parseUrlParams(next);
-  const prevParams = parseUrlParams(previous);
-  const usesLimitOffset = Boolean(
-    nextParams?.has("offset") || prevParams?.has("offset"),
-  );
-  return {
-    results,
-    count: typeof data?.count === "number" ? data.count : results.length,
-    next,
-    previous,
-    usesLimitOffset,
-  };
 }
 
 export default function Dashboard() {

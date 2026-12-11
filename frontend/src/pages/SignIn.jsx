@@ -1,44 +1,38 @@
-import baseUrl from "../scripts/baseUrl";
-import tokenStore from "../scripts/tokenStore";
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { loginApi } from "../features/auth/api/apiClient";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import GoogleLoginButton from "../components/GoogleLoginButton";
 import "../css/signIn.css";
 
 function SignIn() {
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const channel = new BroadcastChannel("dd-auth");
+    channel.onmessage = (e) => {
+      if (e.data?.type === "AUTH_SUCCESS") {
+        navigate("/notice");
+      }
+    };
+    return () => channel.close();
+  }, [navigate]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
+    setMessage("");
     setLoading(true);
     const data = new FormData(event.currentTarget);
     const email = data.get("email");
-    const password = data.get("password");
-    const remember = data.get("remember") === "on";
 
-    const endpoint = "/user/login/";
     try {
-      const res = await fetch(`${baseUrl.baseURL}${endpoint}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, remember }),
-      });
-
-      const result = await res.json();
-
-      if (result.access && result.refresh) {
-        // Store tokens in memory (not localStorage — XSS-safe)
-        tokenStore.setTokens(result.access_token, result.refresh_token);
-        // Redirect to home
-        navigate("/notice");
-      } else {
-        setError("Invalid email or password.");
-      }
+      const result = await loginApi(email);
+      setMessage("Verification link sent — check your Gmail.");
     } catch (err) {
-      setError("Network error. Please check your connection and try again.");
+      setError(err.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -88,6 +82,12 @@ function SignIn() {
               </div>
             )}
 
+            {message && (
+              <div className="dd-signin__message" role="status">
+                {message}
+              </div>
+            )}
+
             <form className="dd-signin__form" onSubmit={handleSubmit}>
               <div className="dd-signin__field">
                 <label htmlFor="signin-email" className="dd-signin__label">
@@ -106,59 +106,16 @@ function SignIn() {
                 />
               </div>
 
-              <div className="dd-signin__field">
-                <label htmlFor="signin-password" className="dd-signin__label">
-                  Password
-                </label>
-                <div className="dd-signin__password">
-                  <input
-                    id="signin-password"
-                    className="dd-signin__input dd-signin__input--password"
-                    type={showPassword ? "text" : "password"}
-                    name="password"
-                    autoComplete="current-password"
-                    placeholder="Enter your password"
-                    required
-                  />
-                  <button
-                    type="button"
-                    className="dd-signin__toggle"
-                    aria-controls="signin-password"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
-                    onClick={() => setShowPassword((visible) => !visible)}
-                  >
-                    {showPassword ? "Hide" : "Show"}
-                  </button>
-                </div>
-              </div>
-
-              <label className="dd-signin__remember">
-                <input
-                  className="dd-signin__checkbox"
-                  type="checkbox"
-                  name="remember"
-                />
-                <span>Remember me</span>
-              </label>
-
-              <button type="submit" className="dd-signin__submit">
-                Sign In
+              <button
+                type="submit"
+                className={`dd-signin__submit ${loading ? "is-loading" : ""}`}
+                disabled={loading}
+              >
+                Sign In / Sign Up
               </button>
-            </form>
 
-            <div className="dd-signin__links">
-              <p className="dd-signin__register">
-                New to DeadlineDesk?{" "}
-                <Link to="/register" className="dd-signin__link">
-                  Create an account
-                </Link>
-              </p>
-              <Link to="/" className="dd-signin__link dd-signin__link--muted">
-                Back to Home
-              </Link>
-            </div>
+              <GoogleLoginButton />
+            </form>
           </div>
         </section>
       </div>

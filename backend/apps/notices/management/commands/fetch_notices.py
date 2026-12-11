@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
-from notices.scraper import parse_notices, fetch_page_text 
-from notices.models import Notice
+from apps.notices.scraper import parse_notices, fetch_page_text 
+from apps.notices.models import Notice
 from typing import override
 
 IMPORTANT_ISSUER_ENDINGS: tuple[str,str] = ("(SED)", "(SRD)")

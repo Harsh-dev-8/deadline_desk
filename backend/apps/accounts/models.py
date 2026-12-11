@@ -1,49 +1,38 @@
+import secrets
+from datetime import timedelta
+from django.utils import timezone
 from django.db import models
-from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 
-# Create your models here.
 class UserManager(BaseUserManager):
-    def _create_user(self, email, password=None, **extra_fields):
+    def create_user(self, email, **extra_fields):
         if not email:
             raise ValueError("Email is required")
-        if not extra_fields.get("first_name"):
-            raise ValueError("first_name is required")
-        if not extra_fields.get("last_name"):
-            raise ValueError("last_name is required")
-        
         user = self.model(email=self.normalize_email(email), **extra_fields)
-        user.set_password(password)
+        user.set_unusable_password()
         user.save(using=self._db)
         return user
-
-    def create_user(self, email, password=None, **extra_fields):
-        extra_fields.setdefault('is_staff', False)
-        extra_fields.setdefault('is_superuser', False)
-        return self._create_user(email, password, **extra_fields)
-
-    def create_superuser(self, email, password=None, **extra_fields):
+    def create_superuser(self, email, **extra_fields):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
-        return self._create_user(email, password, **extra_fields)
+        return self.create_user(email, **extra_fields)
 
-
-CHOICES = [
-    ("bca_newol", "BCA (NEWOL)")
-]
-
-class User(AbstractUser):
-    username = None
+class User(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(unique=True)
-    programme = models.CharField(
-        max_length=20, choices=CHOICES, blank=False
-    )
-    first_name = models.CharField(max_length=150, blank=False)
-    last_name = models.CharField(max_length=150, blank=False)
-
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=False)
     USERNAME_FIELD = "email"
-    REQUIRED_FIELDS = ["first_name", "last_name"]
-
     objects = UserManager()
-
     def __str__(self):
-        return self.first_name
+        return self.email
+
+class MagicLinkToken(models.Model):
+    email = models.EmailField()
+    token = models.CharField(max_length=64, unique=True, default=secrets.token_urlsafe)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_used = models.BooleanField(default=False)
+
+    def is_valid(self):
+        # Valid for 10 minutes and can only be used once
+        expiry_time = self.created_at + timedelta(minutes=10)
+        return not self.is_used and timezone.now() < expiry_time
