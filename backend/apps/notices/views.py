@@ -9,6 +9,4 @@ class NoticeAPIView(generics.ListAPIView):
     queryset = Notice.objects.filter(is_important=True)
     serializer_class = NoticeSerializer
     pagination_class = NoticePagination
-    # permission_classes = [IsAuthenticated]
-
-
+    permission_classes = [IsAuthenticated]

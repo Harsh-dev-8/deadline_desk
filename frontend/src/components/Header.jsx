@@ -253,9 +253,17 @@ export default function Header() {
                 )}
               </div>
             ) : (
-              <Link to="/signin" className="vq-signin-btn" onClick={closeMenu}>
-                Sign In
-              </Link>
+              <>
+                <Link to="/signin" className="vq-signin-btn" onClick={closeMenu}>
+                  Sign In
+                </Link>
+                <div className="vq-auth-tooltip">
+                  <span className="vq-auth-tooltip-arrow" aria-hidden="true" />
+                  <div className="vq-auth-tooltip-content">
+                    <strong>Sign in</strong> to unlock live notices &amp; deadline alerts
+                  </div>
+                </div>
+              </>
             )}
           </nav>
         </div>

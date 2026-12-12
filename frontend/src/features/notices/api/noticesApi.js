@@ -1,17 +1,18 @@
 import baseUrl from "../../../scripts/baseUrl";
-import tokenStore from "../../../scripts/tokenStore";
+import { authFetch } from "../../auth/api/apiClient";
 
 export async function resolveNoticeUrl(url) {
-  // basic passthrough; Dashboard keeps full resolution
   return url;
 }
 
 export async function requestNotices(url, signal) {
-  const token = tokenStore.getAccessToken();
-  const headers = token ? { Authorization: `Bearer ${token}` } : {};
   const endpoint = `${(baseUrl.baseURL || "").replace(/\/+$/, "")}/notice/`;
-  const fullUrl = url.startsWith("http") ? url : (url.startsWith("/") ? `${(baseUrl.baseURL || "").replace(/\/+$/, "")}${url}` : `${endpoint}${url.startsWith("?") ? url : ""}`);
-  const res = await fetch(fullUrl, { headers, signal });
+  const fullUrl = url.startsWith("http")
+    ? url
+    : url.startsWith("/")
+    ? `${(baseUrl.baseURL || "").replace(/\/+$/, "")}${url}`
+    : `${endpoint}${url.startsWith("?") ? url : ""}`;
+  const res = await authFetch(fullUrl.replace(`${(baseUrl.baseURL || "").replace(/\/+$/, "")}`, ""), { signal });
   if (!res.ok) throw new Error(`Failed to load notices (${res.status})`);
   const data = await res.json();
   if (Array.isArray(data)) {

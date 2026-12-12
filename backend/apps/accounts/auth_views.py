@@ -108,7 +108,7 @@ class GoogleLoginView(APIView):
 
 #Logout
 class LogoutView(APIView):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
 
     def post(self, request):
         response = Response({"detail": "Logged out"}, status=status.HTTP_200_OK)
