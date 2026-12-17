@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Notice
+from .models import Notice, Description
 
 # Register your models here.
 
@@ -8,3 +8,4 @@ class Notices(admin.ModelAdmin):
 
 
 admin.site.register(Notice,Notices)
+admin.site.register(Description)

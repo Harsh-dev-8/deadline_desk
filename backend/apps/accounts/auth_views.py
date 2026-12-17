@@ -129,11 +129,11 @@ class RefreshView(APIView):
         try:
             # Passing the string to RefreshToken() automatically validates signature & expiry
             refresh = RefreshToken(refresh)
-            
+
             return Response({
                 "access": str(refresh.access_token),
             }, status=status.HTTP_200_OK)
-            
+
         except TokenError:
             # Triggers if the token is expired, fake, or blacklisted
             return Response({"error": "Invalid or expired refresh token"}, status=status.HTTP_401_UNAUTHORIZED)

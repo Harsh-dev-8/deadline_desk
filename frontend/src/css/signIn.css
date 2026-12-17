@@ -1,8 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap");
+
 /* ==========================================================================
-   DeadlineDesk — Sign-in page
-   Design tokens mirror Header.jsx (blue, cyan, ink, Inter, blue-tinted shadows).
-   All classes are prefixed `dd-signin` so they cannot clash with the header's
-   `vq-` classes or anything else.
+   DeadlineDesk — Sign-in page (neobrutalism)
+   3px black borders, hard offset shadows (no blur), flat colour, black text
+   on every coloured background. All classes prefixed `dd-signin`.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -10,26 +11,23 @@
    -------------------------------------------------------------------------- */
 
 .dd-signin {
-  --dd-blue: #1769e8;
-  --dd-cyan: #22c6d8;
-  --dd-ink: #101a32;
-  --dd-text: #26344c;
-  --dd-text-soft: #4d5b71;
-  --dd-text-muted: #7a879b;
-  --dd-border: #e8eef7;
-  --dd-field-border: #d3deee;
-  --dd-surface: #f5f8fd;
-  --dd-hover: #f0f6ff;
+  --dd-blue: #3b82f6;
+  --dd-yellow: #facc15;
+  --dd-green: #4ade80;
+  --dd-red: #ef4444;
+  --dd-page: #dbeafe;
+  --dd-ink: #000000;
 
   display: flex;
   flex: 1;
   align-items: center;
   justify-content: center;
   padding: clamp(24px, 5vw, 56px) 24px;
-  background: var(--dd-surface);
+  background: var(--dd-page);
   color: var(--dd-ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -41,144 +39,108 @@
 }
 
 /* --------------------------------------------------------------------------
-   Card (two-column grid)
+   Card (two halves; stacks on mobile with the blue half on top)
    -------------------------------------------------------------------------- */
 
 .dd-signin__card {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 1fr 1fr;
   width: min(1000px, 100%);
   overflow: hidden;
-  border: 1px solid var(--dd-border);
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 24px 60px rgba(19, 48, 89, 0.12);
+  border: 3px solid #000000;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 #000000;
 }
 
 /* --------------------------------------------------------------------------
-   Left panel: branding
+   Left half: blue branding panel
    -------------------------------------------------------------------------- */
 
 .dd-signin__brand-panel {
-  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(40px, 6vw, 72px);
+  gap: clamp(32px, 5vw, 56px);
   padding: clamp(32px, 4.5vw, 52px);
-  overflow: hidden;
-  color: #fff;
-  background: linear-gradient(
-    145deg,
-    var(--dd-blue) 0%,
-    var(--dd-blue) 42%,
-    var(--dd-cyan) 118%
-  );
+  border-right: 3px solid #000000;
+  background: var(--dd-blue);
+  color: var(--dd-ink);
 }
-
-/* Two quiet decorative circles, kept to the right so text stays clear */
-
-.dd-signin__brand-panel::before,
-.dd-signin__brand-panel::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.dd-signin__brand-panel::before {
-  top: -120px;
-  right: -110px;
-  width: 320px;
-  height: 320px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.dd-signin__brand-panel::after {
-  right: -70px;
-  bottom: -90px;
-  width: 250px;
-  height: 250px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-}
-
-.dd-signin__brand-panel > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Logo lockup: same DD concept as Header.jsx, inverted for the gradient */
 
 .dd-signin__brand {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .dd-signin__logo {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 45px;
-  height: 45px;
-  border-radius: 12px 12px 12px 3px;
-  background: #fff;
-  color: var(--dd-blue);
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: -2px;
-  box-shadow: 0 7px 17px rgba(16, 26, 50, 0.2);
+  width: 48px;
+  height: 48px;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--dd-ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  box-shadow: 4px 4px 0 #000000;
 }
 
 .dd-signin__brand-name {
   display: block;
-  font-size: 23px;
-  font-weight: 850;
-  letter-spacing: -1.1px;
-  line-height: 1;
+  color: var(--dd-ink);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
   white-space: nowrap;
 }
 
 .dd-signin__tagline {
   display: block;
-  margin-top: 5px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 2.1px;
+  margin-top: 4px;
+  color: var(--dd-ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
-
-/* Headline + description */
 
 .dd-signin__pitch {
   max-width: 340px;
 }
 
 .dd-signin__headline {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
+  color: var(--dd-ink);
   font-size: clamp(28px, 3.2vw, 38px);
-  font-weight: 800;
-  letter-spacing: -1.2px;
+  font-weight: 700;
+  letter-spacing: -1px;
   line-height: 1.12;
 }
 
 .dd-signin__description {
   margin: 0;
-  color: #fff;
-  font-size: 15px;
+  color: var(--dd-ink);
+  font-size: 16px;
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
-   Right panel: form
+   Right half: white form panel
    -------------------------------------------------------------------------- */
 
 .dd-signin__form-panel {
   display: flex;
   align-items: center;
   padding: clamp(32px, 5vw, 56px) clamp(24px, 5vw, 56px);
+  background: #ffffff;
+  color: var(--dd-ink);
 }
 
 .dd-signin__form-inner {
@@ -190,46 +152,47 @@
 .dd-signin__title {
   margin: 0;
   color: var(--dd-ink);
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.9px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
   line-height: 1.15;
 }
 
 .dd-signin__subtitle {
   margin: 10px 0 0;
-  color: var(--dd-text-soft);
-  font-size: 14px;
-  line-height: 1.6;
+  color: var(--dd-ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
 }
 
-/* Error message */
+/* Error / success messages */
+
 .dd-signin__error {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   padding: 12px 14px;
-  border: 1px solid #f5c2c7;
-  border-radius: 8px;
-  background: #fef5f5;
-  color: #c0392b;
-  font-size: 13px;
-  font-weight: 550;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  background: var(--dd-red);
+  color: var(--dd-ink);
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.45;
-  box-shadow: 0 2px 8px rgba(192, 57, 43, 0.1);
 }
 
-/* Success message */
 .dd-signin__message {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   padding: 12px 14px;
-  border: 1px solid #b7e4c7;
-  border-radius: 8px;
-  background: #f0fdf4;
-  color: #166534;
-  font-size: 13px;
-  font-weight: 550;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  background: var(--dd-green);
+  color: var(--dd-ink);
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.45;
-  box-shadow: 0 2px 8px rgba(22, 101, 52, 0.1);
 }
+
+/* Form + fields */
 
 .dd-signin__form {
   display: grid;
@@ -243,191 +206,146 @@
 }
 
 .dd-signin__label {
-  color: var(--dd-text);
-  font-size: 13px;
-  font-weight: 650;
+  color: var(--dd-ink);
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.2;
 }
 
-/* Inputs */
-
 .dd-signin__input {
   width: 100%;
-  height: 48px;
+  height: 52px;
   padding: 0 14px;
-  border: 1px solid var(--dd-field-border);
-  border-radius: 9px;
-  background: #fff;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  background: #ffffff;
   color: var(--dd-ink);
   font: inherit;
-  font-size: 14px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease,
-    background-color 0.2s ease;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
 }
 
 .dd-signin__input::placeholder {
-  color: var(--dd-text-muted);
-}
-
-.dd-signin__input:hover {
-  background: var(--dd-surface);
+  color: var(--dd-ink);
+  opacity: 0.55;
 }
 
 .dd-signin__input:focus {
-  border-color: var(--dd-blue);
-  background: #fff;
-  outline: 2px solid transparent; /* stays visible in forced-colors mode */
-  box-shadow: 0 0 0 4px rgba(23, 105, 232, 0.18);
+  background: #ffffff;
+  outline: 4px solid var(--dd-blue);
+  outline-offset: 2px;
 }
 
-/* Hide Edge's built-in reveal icon so only our Show/Hide button appears */
+/* Hide Edge's built-in reveal icon (no password field, kept harmless) */
 .dd-signin__input::-ms-reveal {
   display: none;
 }
 
-/* Password field + show/hide toggle */
-
-.dd-signin__password {
-  position: relative;
-}
-
-.dd-signin__input--password {
-  padding-right: 68px;
-}
-
-.dd-signin__toggle {
-  position: absolute;
-  top: 50%;
-  right: 6px;
-  height: 36px;
-  padding: 0 10px;
-  transform: translateY(-50%);
-  border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--dd-blue);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.dd-signin__toggle:hover {
-  background: var(--dd-hover);
-}
-
-.dd-signin__toggle:focus-visible {
-  outline: 2px solid var(--dd-blue);
-  outline-offset: 1px;
-}
-
-/* Submit button */
+/* Submit button (yellow) — hover shifts 2px and shrinks the shadow,
+   press removes the shadow completely */
 
 .dd-signin__submit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 48px;
+  height: 52px;
   padding: 0 20px;
-  border: none;
-  border-radius: 9px;
-  background: var(--dd-blue);
-  color: #fff;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  background: var(--dd-yellow);
+  color: var(--dd-ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 7px 17px rgba(23, 105, 232, 0.2);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 4px 4px 0 #000000;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.dd-signin__submit:hover {
-  transform: translateY(-1px);
-  filter: brightness(0.94);
-  box-shadow: 0 10px 22px rgba(23, 105, 232, 0.28);
+.dd-signin__submit:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
 }
 
-.dd-signin__submit:active {
-  transform: translateY(0);
-  box-shadow: 0 4px 10px rgba(23, 105, 232, 0.2);
+.dd-signin__submit:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }
 
 .dd-signin__submit:focus-visible {
-  outline: 2px solid var(--dd-blue);
-  outline-offset: 3px;
+  outline: 4px solid var(--dd-blue);
+  outline-offset: 2px;
 }
 
-/* Loading state */
-.dd-signin__submit.is-loading {
+.dd-signin__submit:disabled {
+  cursor: wait;
+}
+
+/* Google button — the @react-oauth/google component renders its own
+   "Continue with Google" button in an iframe; this wrapper supplies the
+   matching border, radius, hard shadow and press behaviour around it. */
+
+.dd-signin__google-wrap {
   position: relative;
-  color: transparent;
+  width: 100%;
+  overflow: hidden;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 4px 4px 0 #000000;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Google's button text lives inside a cross-origin iframe, so its font
+   cannot be styled from here. This label sits on top in Space Grotesk
+   (inherited from .dd-signin) while the real Google button underneath
+   stays in place, invisible but fully clickable. */
+.dd-signin__google-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #ffffff;
+  color: var(--dd-ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
   pointer-events: none;
 }
-.dd-signin__submit.is-loading::after {
-  content: "";
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #fff;
-  border-radius: 50%;
-  animation: dd-signin-spin 0.7s linear infinite;
-}
-@keyframes dd-signin-spin {
-  to { transform: rotate(360deg); }
+
+.dd-signin__google-label svg {
+  flex-shrink: 0;
 }
 
-/* Footer links */
-
-.dd-signin__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--dd-border);
-  font-size: 13px;
+.dd-signin__google-wrap > div {
+  opacity: 0;
 }
 
-.dd-signin__register {
-  margin: 0;
-  color: var(--dd-text-soft);
-  font-weight: 550;
+.dd-signin__google-wrap:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000000;
 }
 
-.dd-signin__link {
-  border-radius: 4px;
-  color: var(--dd-blue);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+.dd-signin__google-wrap:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
 }
 
-.dd-signin__link:hover {
-  text-decoration-color: currentColor;
+.dd-signin__google-wrap:focus-within {
+  outline: 4px solid var(--dd-blue);
+  outline-offset: 2px;
 }
 
-.dd-signin__link:focus-visible {
-  outline: 2px solid var(--dd-blue);
-  outline-offset: 3px;
-}
-
-.dd-signin__link--muted {
-  color: var(--dd-text);
-}
-
-.dd-signin__link--muted:hover {
-  color: var(--dd-blue);
+.dd-signin__google-wrap iframe {
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
-   Tablet + mobile: stack the panels (same 820px breakpoint as Header.jsx)
+   Mobile: stack the halves, blue on top (820px breakpoint as before)
    -------------------------------------------------------------------------- */
 
 @media (max-width: 820px) {
@@ -441,39 +359,21 @@
   }
 
   .dd-signin__brand-panel {
-    gap: 28px;
+    gap: 24px;
     padding: 28px;
-    background: linear-gradient(
-      110deg,
-      var(--dd-blue) 0%,
-      var(--dd-blue) 55%,
-      var(--dd-cyan) 130%
-    );
-  }
-
-  .dd-signin__brand-panel::before {
-    top: -130px;
-    right: -90px;
-    width: 240px;
-    height: 240px;
-  }
-
-  .dd-signin__brand-panel::after {
-    right: -60px;
-    bottom: -120px;
-    width: 200px;
-    height: 200px;
+    border-right: none;
+    border-bottom: 3px solid #000000;
   }
 
   .dd-signin__headline {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 26px;
-    letter-spacing: -0.9px;
+    letter-spacing: -0.5px;
   }
 
   .dd-signin__description {
     max-width: 44ch;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .dd-signin__form-panel {
@@ -483,16 +383,7 @@
   .dd-signin__form-inner {
     max-width: none;
   }
-
-  /* 16px prevents iOS Safari from zooming into focused fields */
-  .dd-signin__input {
-    font-size: 16px;
-  }
 }
-
-/* --------------------------------------------------------------------------
-   Small phones: keep the branding block compact
-   -------------------------------------------------------------------------- */
 
 @media (max-width: 480px) {
   .dd-signin {
@@ -500,26 +391,21 @@
   }
 
   .dd-signin__brand-panel {
-    gap: 22px;
+    gap: 18px;
     padding: 24px;
   }
 
   .dd-signin__logo {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
   }
 
   .dd-signin__brand-name {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .dd-signin__headline {
-    margin: 0;
     font-size: 23px;
-  }
-
-  .dd-signin__description {
-    display: none;
   }
 
   .dd-signin__form-panel {
@@ -527,12 +413,7 @@
   }
 
   .dd-signin__title {
-    font-size: 26px;
-  }
-
-  .dd-signin__links {
-    flex-direction: column;
-    align-items: flex-start;
+    font-size: 27px;
   }
 }
 
@@ -548,57 +429,40 @@
     animation: none !important;
   }
 
-  .dd-signin__submit:hover,
-  .dd-signin__submit:active {
+  .dd-signin__submit:hover:not(:disabled),
+  .dd-signin__submit:active:not(:disabled),
+  .dd-signin__google-wrap:hover,
+  .dd-signin__google-wrap:active {
     transform: none;
   }
 }
 
-.dd-signin__google {
-  width: 100%;
-  padding: 12px 16px;
-  margin-top: 12px;
-  border: 1px solid #dadce0;
-  border-radius: 8px;
-  background: #fff;
-  color: #3c4043;
-  font-size: 16px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.dd-signin__google {
-  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
-}
-.dd-signin__google:hover {
-  background-color: #f7f8f8;
-  box-shadow: 0 1px 2px rgba(0,0,0,.1);
-  transform: translateY(-1px);
-}
-
 /* ============================================================
-   Verify Magic Link
+   Verify Magic Link (shares this stylesheet — matched to the
+   same neobrutalist treatment)
    ============================================================ */
+
 .dd-verify {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: var(--dd-bg, #f8f9fa);
+  background: #dbeafe;
+  color: #000000;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  font-weight: 500;
 }
 
 .dd-verify__card {
   width: 100%;
   max-width: 420px;
   padding: 40px 32px;
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 3px solid #000000;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 #000000;
   text-align: center;
 }
 
@@ -606,8 +470,8 @@
   width: 48px;
   height: 48px;
   margin: 0 auto 16px;
-  border: 4px solid var(--dd-field-border, #e0e0e0);
-  border-top-color: var(--dd-primary, #2563eb);
+  border: 4px solid #000000;
+  border-top-color: #3b82f6;
   border-radius: 50%;
   animation: dd-verify-spin 1s linear infinite;
 }
@@ -618,16 +482,17 @@
 
 .dd-verify__card p {
   margin: 0 0 12px;
-  color: var(--dd-text, #1f2937);
+  color: #000000;
   font-size: 16px;
+  font-weight: 500;
   line-height: 1.5;
 }
 
 .dd-verify__error {
-  color: #c0392b;
-  background: #fef5f5;
-  border: 1px solid #f5c2c7;
   padding: 12px 16px;
-  border-radius: 8px;
-  font-weight: 500;
+  border: 3px solid #000000;
+  border-radius: 10px;
+  background: #ef4444;
+  color: #000000;
+  font-weight: 700;
 }

@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import baseUrl from "../scripts/baseUrl";
 import tokenStore from "../scripts/tokenStore";
 import { requestNotices } from "../features/notices/api/noticesApi";
+import NoticeDetailsDialog from "../components/NoticeDetailsDialog";
 import "../css/dashboard.css";
 
 const COLUMNS = [
@@ -142,6 +143,24 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedNotice, setSelectedNotice] = useState(null);
+  const lastFocusedRowRef = useRef(null);
+
+  const handleRowClick = (item, e) => {
+    lastFocusedRowRef.current = e.currentTarget;
+    setSelectedNotice(item);
+    setIsModalOpen(true);
+  };
+
+  const handleRowKeyDown = (item, e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      lastFocusedRowRef.current = e.currentTarget;
+      setSelectedNotice(item);
+      setIsModalOpen(true);
+    }
+  };
 
   useEffect(() => {
     if (!isAuthenticated) return undefined;
@@ -290,6 +309,9 @@ export default function Dashboard() {
         ? rowIndex + 1
         : (safeCurrentPage - 1) * effectivePageSize + rowIndex + 1;
     }
+    if (colKey === "title") {
+      return item.title ?? "";
+    }
     if (colKey === "category") {
       const value = item.category || "";
       if (!value) return "";
@@ -429,6 +451,9 @@ export default function Dashboard() {
                         `${item.posted_on || ""}-${item.title || ""}-${rowIndex}`
                       }
                       className="dd-dashboard__tr"
+                      tabIndex={0}
+                      onClick={(e) => handleRowClick(item, e)}
+                      onKeyDown={(e) => handleRowKeyDown(item, e)}
                     >
                       {COLUMNS.map((col) => (
                         <td
@@ -545,6 +570,13 @@ export default function Dashboard() {
           )}
         </section>
       </div>
+
+      <NoticeDetailsDialog
+        isOpen={isModalOpen}
+        notice={selectedNotice}
+        onClose={() => setIsModalOpen(false)}
+        returnFocusRef={lastFocusedRowRef}
+      />
     </main>
   );
 }

@@ -1,4 +1,4 @@
-export default function Footer() {
+export default function Footer({ compact }) {
   const year = new Date().getFullYear();
 
   const studentLinks = [
@@ -12,49 +12,263 @@ export default function Footer() {
     <footer className="vq-site-footer">
       <style>{`
         .vq-site-footer {
-          --vq-blue:#1769e8; --vq-cyan:#22c6d8; --vq-ink:#101a32;
-          color:#d5deed; background:#101b34;
-          font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+          border-top: 3px solid #000000;
+          background: #ffffff;
+          color: #000000;
+          font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
+            "Segoe UI", sans-serif;
+          font-weight: 500;
         }
-        .vq-site-footer * { box-sizing:border-box; }
-        .vq-footer-container { width:min(1180px,calc(100% - 48px)); margin:0 auto; }
-        .vq-footer-main { display:grid; grid-template-columns:1.45fr 1fr 1fr 1.15fr; gap:48px; padding:75px 0 58px; }
-        .vq-footer-brand { display:inline-flex; align-items:center; gap:10px; color:white; text-decoration:none; }
-        .vq-footer-symbol { display:grid; place-items:center; width:45px;height:45px; border-radius:12px 12px 12px 3px; color:white; background:linear-gradient(140deg,var(--vq-blue),var(--vq-cyan)); font-size:19px; font-weight:900; letter-spacing:-2px; }
-        .vq-footer-brand-name { display:block; color:white; font-size:24px; font-weight:850; letter-spacing:-1px; line-height:1; }
-        .vq-footer-brand-name span { color:#48cddd; }
-        .vq-footer-brand small { display:block; margin-top:5px; color:#91a2bd; font-size:8px; font-weight:750; letter-spacing:2px; }
-        .vq-footer-about p { max-width:310px; margin:22px 0 20px; color:#aab7cc; font-size:13px; line-height:1.9; }
-        .vq-footer-socials { display:flex; gap:9px; }
-        .vq-footer-socials a { display:grid; place-items:center; width:64px;height:34px; border:1px solid rgba(255,255,255,.16); border-radius:6px; color:#d5deed; font-size:12px; font-weight:800; text-decoration:none; transition:.2s; }
-        .vq-footer-socials a:hover { color:white; border-color:var(--vq-cyan); background:rgba(34,198,216,.12); }
-        .vq-footer-col h3 { margin:5px 0 23px; color:white; font-size:15px; font-weight:800; }
-        .vq-footer-col h3:after { content:""; display:block; width:31px;height:2px; margin-top:12px; background:linear-gradient(90deg,var(--vq-blue),var(--vq-cyan)); }
-        .vq-footer-links { display:grid; gap:13px; }
-        .vq-footer-links a,.vq-footer-contact a { color:#aab7cc; font-size:13px; text-decoration:none; transition:color .2s; }
-        .vq-footer-links a:before { content:"›"; margin-right:9px; color:#39c4d7; font-size:17px; vertical-align:-1px; }
-        .vq-footer-links a:hover,.vq-footer-contact a:hover { color:#fff; }
-        .vq-footer-contact { display:grid; gap:16px; }
-        .vq-footer-contact-item { display:flex; align-items:flex-start; gap:11px; color:#aab7cc; font-size:13px; line-height:1.7; }
-        .vq-footer-contact-item b { color:#3dc9d9; font-size:16px; font-weight:600; }
-        .vq-footer-contact a { line-height:1.7; }
-        .vq-footer-bottom { border-top:1px solid rgba(255,255,255,.1); }
-        .vq-footer-bottom-inner { min-height:66px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
-        .vq-footer-bottom p { margin:0; color:#8f9eb5; font-size:11px; }
-        .vq-footer-legal { display:flex; gap:20px; }
-        .vq-footer-legal a { color:#8f9eb5; font-size:11px; text-decoration:none; }
-        .vq-footer-legal a:hover { color:white; }
-        @media(max-width:900px) {
-          .vq-footer-main { grid-template-columns:1fr 1fr; gap:42px 35px; }
+
+        .vq-site-footer *,
+        .vq-site-footer *::before,
+        .vq-site-footer *::after {
+          box-sizing: border-box;
         }
-        @media(max-width:560px) {
-          .vq-footer-container { width:calc(100% - 34px); }
-          .vq-footer-main { grid-template-columns:1fr 1fr; gap:35px 20px; padding:55px 0 40px; }
-          .vq-footer-about { grid-column:1/-1; }
-          .vq-footer-about p { max-width:100%; }
-          .vq-footer-bottom-inner { align-items:flex-start; flex-direction:column; justify-content:center; padding:17px 0; }
+
+        .vq-site-footer a,
+        .vq-site-footer button {
+          font-family: inherit;
+          color: inherit;
         }
-        @media(max-width:360px) { .vq-footer-main { grid-template-columns:1fr; } .vq-footer-about { grid-column:auto; } }
+
+        .vq-site-footer :focus-visible {
+          outline: 3px solid #3b82f6;
+          outline-offset: 2px;
+        }
+
+        .vq-footer-container {
+          width: min(1180px, calc(100% - 48px));
+          margin: 0 auto;
+        }
+
+        .vq-footer-main {
+          display: grid;
+          grid-template-columns: 1.4fr 1fr 1fr 1.15fr;
+          gap: 48px;
+          padding: 64px 0 52px;
+        }
+
+        .vq-footer-brand {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          color: #000000;
+          text-decoration: none;
+          border-radius: 10px;
+        }
+
+        .vq-footer-symbol {
+          display: grid;
+          place-items: center;
+          width: 45px;
+          height: 45px;
+          flex-shrink: 0;
+          border: 3px solid #000000;
+          border-radius: 10px;
+          background: #3b82f6;
+          color: #000000;
+          font-size: 17px;
+          font-weight: 700;
+          letter-spacing: -1px;
+          box-shadow: 3px 3px 0 #000000;
+        }
+
+        .vq-footer-brand-name {
+          display: block;
+          color: #000000;
+          font-size: 23px;
+          font-weight: 700;
+          letter-spacing: -0.5px;
+          line-height: 1;
+        }
+
+        .vq-footer-brand small {
+          display: block;
+          margin-top: 5px;
+          color: #000000;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 2px;
+        }
+
+        .vq-footer-about p {
+          max-width: 320px;
+          margin: 20px 0 0;
+          color: #000000;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 1.65;
+        }
+
+        .vq-footer-col h3 {
+          margin: 0 0 20px;
+          color: #000000;
+          font-size: 16px;
+          font-weight: 700;
+          line-height: 1.2;
+        }
+
+        .vq-footer-col h3::after {
+          content: "";
+          display: block;
+          width: 36px;
+          height: 4px;
+          margin-top: 10px;
+          background: #3b82f6;
+        }
+
+        .vq-footer-links {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+
+        .vq-footer-link {
+          display: inline-flex;
+          align-items: center;
+          align-self: flex-start;
+          color: #000000;
+          font-size: 14px;
+          font-weight: 500;
+          text-decoration: none;
+          border: 2px solid transparent;
+          border-radius: 8px;
+          padding: 6px 12px;
+          margin-left: -12px;
+          transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .vq-footer-link:hover {
+          background: #3b82f6;
+          border-color: #000000;
+          color: #000000;
+        }
+
+        .vq-footer-contact {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .vq-footer-contact-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          color: #000000;
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 1.5;
+        }
+
+        .vq-footer-contact-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 24px;
+          height: 24px;
+          flex-shrink: 0;
+          color: #000000;
+        }
+
+        .vq-footer-contact-text {
+          padding: 6px 12px;
+          margin-left: -12px;
+          border: 2px solid transparent;
+        }
+
+        .vq-footer-socials {
+          margin-top: 8px;
+        }
+
+        .vq-footer-github {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 8px 18px;
+          border: 3px solid #000000;
+          border-radius: 10px;
+          background: #ffffff;
+          color: #000000;
+          font-size: 14px;
+          font-weight: 700;
+          text-decoration: none;
+          box-shadow: 3px 3px 0 #000000;
+          transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+          cursor: pointer;
+        }
+
+        .vq-footer-github:hover {
+          background: #facc15;
+          transform: translate(2px, 2px);
+          box-shadow: 1px 1px 0 #000000;
+        }
+
+        .vq-footer-github:active {
+          transform: translate(3px, 3px);
+          box-shadow: none;
+        }
+
+        .vq-footer-bottom {
+          background: #111111;
+          border-top: 3px solid #000000;
+          color: #ffffff;
+        }
+
+        .vq-footer-bottom-inner {
+          min-height: 64px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 18px;
+        }
+
+        .vq-footer-bottom p {
+          margin: 0;
+          color: #ffffff;
+          font-size: 13px;
+          font-weight: 500;
+        }
+
+        @media (max-width: 900px) {
+          .vq-footer-main {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 32px;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .vq-footer-container {
+            width: calc(100% - 34px);
+          }
+          .vq-footer-main {
+            grid-template-columns: 1fr;
+            gap: 36px;
+            padding: 48px 0 36px;
+          }
+          .vq-footer-about p {
+            max-width: 100%;
+          }
+          .vq-footer-bottom-inner {
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: center;
+            padding: 18px 0;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .vq-site-footer *,
+          .vq-site-footer *::before,
+          .vq-site-footer *::after {
+            transition: none !important;
+            animation: none !important;
+          }
+          .vq-footer-github:hover,
+          .vq-footer-github:active {
+            transform: none;
+          }
+        }
       `}</style>
 
       <div className="vq-footer-container vq-footer-main">
@@ -69,7 +283,10 @@ export default function Footer() {
             }}
           >
             <span className="vq-footer-symbol">DD</span>
-            <span><span className="vq-footer-brand-name">Deadline<span>Desk</span></span><small>ALWAYS STAY ALERT</small></span>
+            <span>
+              <span className="vq-footer-brand-name">DeadlineDesk</span>
+              <small>ALWAYS STAY ALERT</small>
+            </span>
           </a>
           <p>
             DeadlineDesk scrapes official IGNOU circulars and regional centre notices
@@ -80,11 +297,11 @@ export default function Footer() {
         <div className="vq-footer-col">
           <h3>Quick Links</h3>
           <div className="vq-footer-links">
-            <a href="/">Home</a>
-            <a href="#deadlines">Active Deadlines</a>
-            <a href="/notice">Notice Feed</a>
-            <a href="#faqs">Student FAQs</a>
-            <a href="https://ignou.ac.in" target="_blank" rel="noreferrer">Official IGNOU</a>
+            <a href="/" className="vq-footer-link">Home</a>
+            <a href="#deadlines" className="vq-footer-link">Active Deadlines</a>
+            <a href="/notice" className="vq-footer-link">Notice Feed</a>
+            <a href="#faqs" className="vq-footer-link">Student FAQs</a>
+            <a href="https://ignou.ac.in" target="_blank" rel="noreferrer" className="vq-footer-link">Official IGNOU</a>
           </div>
         </div>
 
@@ -97,6 +314,7 @@ export default function Footer() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="vq-footer-link"
               >
                 {label}
               </a>
@@ -107,17 +325,47 @@ export default function Footer() {
         <div className="vq-footer-col">
           <h3>Student Support</h3>
           <div className="vq-footer-contact">
-            <div className="vq-footer-contact-item"><b>⌖</b><span>New Delhi, India (IGNOU Hub)</span></div>
-            <div className="vq-footer-contact-item"><b>✉</b><a href="mailto:support@deadlinedesk.live">support@deadlinedesk.live</a></div>
-            <div className="vq-footer-contact-item"><b>💡</b><span>Built by IGNOU student</span></div>
+            <div className="vq-footer-contact-item">
+              <span className="vq-footer-contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <span className="vq-footer-contact-text">New Delhi, India (IGNOU Hub)</span>
+            </div>
+
+            <div className="vq-footer-contact-item">
+              <span className="vq-footer-contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <a href="mailto:support@deadlinedesk.live" className="vq-footer-link">
+                support@deadlinedesk.live
+              </a>
+            </div>
+
+            <div className="vq-footer-contact-item">
+              <span className="vq-footer-contact-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                  <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+                </svg>
+              </span>
+              <span className="vq-footer-contact-text">Built by IGNOU student</span>
+            </div>
+
             <div className="vq-footer-socials" aria-label="Social links">
               <a
                 href="https://github.com/Harsh-dev-8/deadline_desk"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
+                className="vq-footer-github"
               >
-                github
+                GitHub
               </a>
             </div>
           </div>
@@ -132,5 +380,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-
