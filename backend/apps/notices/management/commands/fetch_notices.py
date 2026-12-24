@@ -11,8 +11,6 @@ IMPORTANT_ISSUER_ENDINGS: tuple[str, str, str] = ("(SED)", "(SRD)", "(CPC)")
 
 
 class Command(BaseCommand):
-    help = "Fetch IGNOU notices, save new ones to the database, and email alerts for important notices."
-
     @override
     def handle(self, *args, **options) -> None:
         new_count: int = 0
@@ -32,7 +30,7 @@ class Command(BaseCommand):
             issuer: str = notice_data["issuer"]
             is_important: bool = issuer.endswith(IMPORTANT_ISSUER_ENDINGS)
 
-            notice_obj, created = Notice.objects.get_or_create(
+            notice_obj, created = Notice.objects.update_or_create(
                 notice_id=notice_data["notice_id"],
                 defaults={
                     "issuer": issuer,

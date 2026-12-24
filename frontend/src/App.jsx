@@ -10,7 +10,7 @@ import NotFound from "./components/NotFound";
 
 function AppRoutes() {
   const { pathname } = useLocation();
-  const isAuth = pathname === "/signin" || pathname === "/register";
+  const isAuth = pathname === "/signin"; 
 
   return (
     <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>

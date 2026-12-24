@@ -145,6 +145,7 @@ def test_notice_list_returns_expected_serializer_fields(auth_api_client):
     assert response.status_code == 200
     (result,) = response.json()["results"]
     assert result == {
+        "id": 1,
         "issuer": "Student Evaluation Division (SED)",
         "category": "Exam",
         "title": "Term-end examination notice",
