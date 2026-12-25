@@ -1,24 +1,59 @@
+volumes:
+  deadline_volume:
+    external: true
+
 services:
   db:
-    image: postgres:16
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-deadlinedesk}
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-    volumes: [pgdata:/var/lib/postgresql/data]
+    image: postgres:19
+    environment: 
+       POSTGRES_USER: ${DB_USER}
+       POSTGRES_PASSWORD: ${DB_PASSWORD}
+       POSTGRES_DB: ${DB_NAME}
+
+    volumes:
+    - deadline_volume:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL","pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
   backend:
-    build: ./backend
-    env_file: .env
+    build: ./backend/
+    ports: 
+      - "8000:8000"
+    environment:
+       DEBUG: ${DEBUG}
+       SECRET_KEY: ${SECRET_KEY}
+       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+
+       DB_NAME: ${DB_NAME}
+       DB_USER: ${DB_USER}
+       DB_PASSWORD: ${DB_PASSWORD}
+       DB_PORT: ${DB_PORT}
+       DB_HOST: ${DB_HOST}
+
+       ALLOWED_HOST: ${ALLOWED_HOST}
+
+       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+
+       EMAIL_HOST_USER: ${EMAIL_HOST_USER}
+       EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD}
+
+       GUNICORN_CMD_ARGS: ${GUNICORN_CMD_ARGS}
+       PYTHONUNBUFFERED: ${PYTHONUNBUFFERED}
     depends_on:
-      db: { condition: service_healthy }
-    ports: ["8000:8000"]
+       db:
+        condition: service_healthy
+    restart: unless-stopped
+
   frontend:
-    build: ./frontend
-    ports: ["5173:80"]
-volumes:
-  pgdata:
+    build: ./frontend/
+    ports: 
+      - "5173:5173"
+    environment:
+       VITE_BACKEND_API_BASE_URL: ${VITE_BACKEND_API_BASE_URL}
+       VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID}
+    restart: always
