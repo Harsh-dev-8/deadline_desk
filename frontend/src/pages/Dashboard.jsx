@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import baseUrl from "../scripts/baseUrl";
 import tokenStore from "../scripts/tokenStore";
-import { requestNotices } from "../features/notices/api/noticesApi";
+import { requestNotices } from "../auth/noticesApi";
 import NoticeDetailsDialog from "../components/NoticeDetailsDialog";
 import "../css/dashboard.css";
 

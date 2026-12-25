@@ -1,7 +1,8 @@
-import { loginApi } from "../features/auth/api/apiClient";
+import { loginApi } from "../auth/loginApi";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import GoogleLoginButton from "../components/GoogleLoginButton";
+import tokenStore from "../scripts/tokenStore";
 import "../css/signIn.css";
 
 function SignIn() {
@@ -36,6 +37,13 @@ function SignIn() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleGoogleSuccess = (data) => {
+    if (data?.access) {
+      tokenStore.setAccessToken(data.access);
+    }
+    navigate("/notice");
   };
 
   return (
@@ -140,7 +148,7 @@ function SignIn() {
                   </svg>
                   Continue with Google
                 </span>
-                <GoogleLoginButton />
+                <GoogleLoginButton onSuccess={handleGoogleSuccess} />
               </div>
             </form>
           </div>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import tokenStore from "../scripts/tokenStore";
-import baseUrl from "../scripts/baseUrl";
+import { logoutApi } from "../auth/logoutApi";
 import "../css/Header.css";
 
 export default function Header() {
@@ -27,12 +27,7 @@ export default function Header() {
   const handleLogout = async () => {
     setLogoutLoading(true);
     try {
-      await fetch(`${baseUrl.baseURL}/auth/logout/`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
+      await logoutApi();
     } catch {
       // Ignore network errors; still clear local state
     } finally {

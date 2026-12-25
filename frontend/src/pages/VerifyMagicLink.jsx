@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { verifyMagicLinkApi } from "../features/auth/api/apiClient";
+import { verifyMagicLinkApi } from "../auth/verifyMagicLinkApi";
 import tokenStore from "../scripts/tokenStore";
 
 export default function VerifyMagicLink() {

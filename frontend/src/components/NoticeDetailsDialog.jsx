@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { authFetch } from "../features/auth/api/apiClient";
+import { fetchNoticeDescriptionApi } from "../auth/noticeDescriptionApi";
 import "../css/NoticeDetailsDialog.css";
+import baseUrl from "../scripts/baseUrl";
 
 /* ============================================================================
    CONFIG — Edit backend URL, endpoint path, and JSON field mappings here
    ============================================================================ */
-const API_BASE_URL = "http://localhost:8000";
 
 function buildDescriptionUrl(noticeId) {
-  return `${API_BASE_URL}/notice/${encodeURIComponent(noticeId)}/description/`;
+  return `${baseUrl.baseURL}/notice/${encodeURIComponent(noticeId)}/description/`;
 }
 
 const FIELD_MAP = {
@@ -172,10 +172,7 @@ export default function NoticeDetailsDialog({
     setFetchState("loading");
     setDescriptionData(null);
 
-    authFetch(`/notice/${encodeURIComponent(id)}/description/`, {
-      method: "GET",
-      signal: controller.signal,
-    })
+    fetchNoticeDescriptionApi(id, controller.signal)
       .then(async (response) => {
         if (controller.signal.aborted) return;
 

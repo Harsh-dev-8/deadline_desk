@@ -1,17 +1,10 @@
 import { GoogleLogin } from "@react-oauth/google";
-import baseUrl from "../scripts/baseUrl";
+import { googleLoginApi } from "../auth/googleLoginApi";
 
 export default function GoogleLoginButton({ onSuccess, onError }) {
   const handleSuccess = async (credentialResponse) => {
     try {
-      const res = await fetch(`${baseUrl.baseURL}/api/auth/google/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ credential: credentialResponse.credential }),
-        credentials: "include",
-      });
-      if (!res.ok) throw new Error("Google login failed");
-      const data = await res.json();
+      const data = await googleLoginApi(credentialResponse.credential);
       onSuccess?.(data);
     } catch (err) {
       onError?.(err);
