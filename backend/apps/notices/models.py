@@ -62,4 +62,4 @@ class EmailAlert(models.Model):
 
     @override
     def __str__(self):
-        return self.user
+        return self.notice.title
