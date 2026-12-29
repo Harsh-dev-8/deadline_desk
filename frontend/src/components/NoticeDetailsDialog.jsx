@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import SetAlertPanel from "./SetAlertPanel";
 import { fetchNoticeDescriptionApi } from "../auth/noticeDescriptionApi";
+import { fetchMyAlertsApi } from "../auth/alert_fetch";
 import "../css/NoticeDetailsDialog.css";
 import baseUrl from "../scripts/baseUrl";
 
@@ -152,8 +154,30 @@ export default function NoticeDetailsDialog({
 
   const [fetchState, setFetchState] = useState("idle"); // idle | loading | ready | empty | error
   const [descriptionData, setDescriptionData] = useState(null);
+  const [isAlertSet, setIsAlertSet] = useState(false);
 
   const noticeId = notice ? notice[FIELD_MAP.row.id] : null;
+
+  useEffect(() => {
+    if (!isOpen || !noticeId) {
+      setIsAlertSet(false);
+      return;
+    }
+    let cancelled = false;
+    fetchMyAlertsApi()
+      .then((alerts) => {
+        if (!cancelled) {
+          const list = Array.isArray(alerts) ? alerts : alerts?.results ?? [];
+          setIsAlertSet(list.some((a) => Number(a.notice ?? a.noticeId) === Number(noticeId)));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setIsAlertSet(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, noticeId]);
 
   const loadDescription = useCallback((id) => {
     if (abortControllerRef.current) {
@@ -456,6 +480,14 @@ export default function NoticeDetailsDialog({
             official IGNOU website.
           </p>
         </section>
+
+        <SetAlertPanel
+          key={noticeId}
+          noticeId={noticeId}
+          noticeTitle={title}
+          isAlertSet={isAlertSet}
+          onAlertSaved={() => setIsAlertSet(true)}
+        />
       </div>
     </dialog>
   );

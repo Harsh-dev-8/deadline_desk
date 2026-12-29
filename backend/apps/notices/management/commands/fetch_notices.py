@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand, CommandError
 from apps.notices.models import Notice
 from apps.notices.scraper import fetch_page_text, parse_notices
 
-IMPORTANT_ISSUER_ENDINGS: tuple[str, str, str] = ("(SED)", "(SRD)", "(CPC)")
+IMPORTANT_ISSUER_ENDINGS = ("(SED)", "(SRD)", "(CPC)","(PIU)")
 
 
 class Command(BaseCommand):
@@ -26,7 +26,7 @@ class Command(BaseCommand):
         except ValueError as exc:
             raise CommandError(f"Failed to parse notices: {exc}") from exc
 
-        for idx, notice_data in enumerate(notices, start=1):
+        for idx, notice_data in enumerate (notices, start=1):
             issuer: str = notice_data["issuer"]
             is_important: bool = issuer.endswith(IMPORTANT_ISSUER_ENDINGS)
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import baseUrl from "../scripts/baseUrl";
 import tokenStore from "../scripts/tokenStore";
 import { requestNotices } from "../auth/noticesApi";
+import MyAlertsDialog from "../components/MyAlertsDialog";
 import NoticeDetailsDialog from "../components/NoticeDetailsDialog";
 import "../css/dashboard.css";
 
@@ -127,6 +128,7 @@ export default function Dashboard() {
   const isAuthenticated = tokenStore.isAuthenticated();
 
   const [notices, setNotices] = useState([]);
+  const [myAlertsOpen, setMyAlertsOpen] = useState(false);
   const [totalCount, setTotalCount] = useState(0);
   const [nextUrl, setNextUrl] = useState(null);
   const [prevUrl, setPrevUrl] = useState(null);
@@ -341,6 +343,13 @@ export default function Dashboard() {
             </p>
           </div>
           <div className="dd-dashboard__meta">
+            <button
+              type="button"
+              className="dd-dashboard__refresh-btn"
+              onClick={() => setMyAlertsOpen(true)}
+            >
+              My alerts
+            </button>
             <span className="dd-dashboard__count">
               {hasActiveFilter
                 ? `${filteredNotices.length} of ${notices.length} on page`
@@ -576,6 +585,11 @@ export default function Dashboard() {
         notice={selectedNotice}
         onClose={() => setIsModalOpen(false)}
         returnFocusRef={lastFocusedRowRef}
+      />
+
+      <MyAlertsDialog
+        isOpen={myAlertsOpen}
+        onClose={() => setMyAlertsOpen(false)}
       />
     </main>
   );
