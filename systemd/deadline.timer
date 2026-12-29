@@ -1,0 +1,9 @@
+[Unit]
+Description=Run python manage.py fetch_notices in docker container
+
+[Timer]
+OnCalendar=*-*-* 07,22:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
