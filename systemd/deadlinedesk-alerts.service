@@ -8,7 +8,7 @@ StartLimitBurst=5
 
 [Service]
 Type=oneshot
-WorkingDirectory=/home/harsh/projects/deadline_desk
+WorkingDirectory=/home/YOUR_USERNAME/path/to/project/
 ExecStart=/usr/bin/docker compose exec -T backend python manage.py alert
 Restart=on-failure
 RestartSec=60
