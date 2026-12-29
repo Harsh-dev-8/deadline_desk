@@ -1,0 +1,14 @@
+[Unit]
+Description=Send DeadlineDesk email alerts
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=1h
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/YOUR_USERNAME/path/to/project/
+ExecStart=/usr/bin/docker compose exec -T backend python manage.py alert
+Restart=on-failure
+RestartSec=60

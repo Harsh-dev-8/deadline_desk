@@ -270,7 +270,9 @@ def test_fetch_notices_command_creates_new_notices_and_counts_them():
 
     mock_fetch.assert_called_once_with()
     mock_parse.assert_called_once_with("<html>page</html>")
-    assert out.getvalue().strip() == "[1] NEW (pk=1, id=notice1): Term-end examination notice\n[1] Important notice email sent for id=notice1\n[2] NEW (pk=2, id=notice2): Second notice\n[2] Important notice email sent for id=notice2\nSummary -> New notices created: 2, Existing notices: 0"
+    n1 = Notice.objects.get(notice_id="notice1")
+    n2 = Notice.objects.get(notice_id="notice2")
+    assert out.getvalue().strip() == f"[1] NEW (pk={n1.pk}, id=notice1): Term-end examination notice\n[1] Important notice email sent for id=notice1\n[2] NEW (pk={n2.pk}, id=notice2): Second notice\n[2] Important notice email sent for id=notice2\nSummary -> New notices created: 2, Existing notices: 0"
 
     assert Notice.objects.count() == 2
     notice = Notice.objects.get(notice_id="notice1")
@@ -307,7 +309,8 @@ def test_fetch_notices_command_existing_notice_is_not_duplicated():
     ):
         call_command("fetch_notices", stdout=out)
 
-    assert out.getvalue().strip() == "[2] NEW (pk=2, id=notice2): Term-end examination notice\n[2] Important notice email sent for id=notice2\nSummary -> New notices created: 1, Existing notices: 1"
+    n2 = Notice.objects.get(notice_id="notice2")
+    assert out.getvalue().strip() == f"[2] NEW (pk={n2.pk}, id=notice2): Term-end examination notice\n[2] Important notice email sent for id=notice2\nSummary -> New notices created: 1, Existing notices: 1"
     assert Notice.objects.count() == 2
     assert Notice.objects.get(notice_id="notice1").title == "Edited title"
 

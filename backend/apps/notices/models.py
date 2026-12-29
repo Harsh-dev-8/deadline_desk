@@ -2,6 +2,7 @@ from datetime import date
 from typing import ClassVar, override
 from django.db import models
 from django.db.models.fields.related import OneToOneField
+from apps.accounts.models import User
 
 class Notice(models.Model):
     notice_id: models.CharField[str, str] = models.CharField(
@@ -40,3 +41,25 @@ class Description(models.Model):
     what_to_do = models.TextField(blank=True)
     last_date = models.DateField(null=True, blank=True)
     link = models.URLField(max_length=500, blank=True)
+
+    @override
+    def __str__(self):
+        return self.notice
+
+class EmailAlert(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    notice = models.ForeignKey(Notice, on_delete=models.CASCADE)
+    alert_date = models.DateField()
+    is_sent = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["notice", "user"],
+                name="unique_notice_and_user"
+            )
+        ]
+
+    @override
+    def __str__(self):
+        return self.notice.title

@@ -131,7 +131,7 @@ def test_notice_list_returns_only_important_notices(auth_api_client):
 #              notice_id, is_important and alert_sent are not leaked.
 @pytest.mark.django_db
 def test_notice_list_returns_expected_serializer_fields(auth_api_client):
-    _make_notice(
+    notice = _make_notice(
         "notice1",
         issuer="Student Evaluation Division (SED)",
         category="Exam",
@@ -145,7 +145,7 @@ def test_notice_list_returns_expected_serializer_fields(auth_api_client):
     assert response.status_code == 200
     (result,) = response.json()["results"]
     assert result == {
-        "id": 1,
+        "id": notice.id,
         "issuer": "Student Evaluation Division (SED)",
         "category": "Exam",
         "title": "Term-end examination notice",

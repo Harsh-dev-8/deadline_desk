@@ -1,0 +1,9 @@
+[Unit]
+Description=Run python manage.py fetch_notices in docker container
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/YOUR_USERNAME/path/to/project/
+ExecStart=/bin/bash -c '/usr/bin/docker compose exec -T backend python manage.py fetch_notices'
