@@ -12,9 +12,9 @@ export default function Footer({ compact }) {
     <footer className="vq-site-footer">
       <style>{`
         .vq-site-footer {
-          border-top: 3px solid #000000;
-          background: #ffffff;
-          color: #000000;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          background: #1d1236;
+          color: #d3c8ee;
           font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
             "Segoe UI", sans-serif;
           font-weight: 500;
@@ -33,7 +33,7 @@ export default function Footer({ compact }) {
         }
 
         .vq-site-footer :focus-visible {
-          outline: 3px solid #3b82f6;
+          outline: 2px solid #f0719b;
           outline-offset: 2px;
         }
 
@@ -53,7 +53,7 @@ export default function Footer({ compact }) {
           display: inline-flex;
           align-items: center;
           gap: 12px;
-          color: #000000;
+          color: #ffffff;
           text-decoration: none;
           border-radius: 10px;
         }
@@ -64,19 +64,18 @@ export default function Footer({ compact }) {
           width: 45px;
           height: 45px;
           flex-shrink: 0;
-          border: 3px solid #000000;
-          border-radius: 10px;
-          background: #3b82f6;
-          color: #000000;
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          border-radius: 12px;
+          background: #6d3fd1;
+          color: #ffffff;
           font-size: 17px;
           font-weight: 700;
           letter-spacing: -1px;
-          box-shadow: 3px 3px 0 #000000;
         }
 
         .vq-footer-brand-name {
           display: block;
-          color: #000000;
+          color: #ffffff;
           font-size: 23px;
           font-weight: 700;
           letter-spacing: -0.5px;
@@ -86,7 +85,7 @@ export default function Footer({ compact }) {
         .vq-footer-brand small {
           display: block;
           margin-top: 5px;
-          color: #000000;
+          color: #d3c8ee;
           font-size: 9px;
           font-weight: 700;
           letter-spacing: 2px;
@@ -95,7 +94,7 @@ export default function Footer({ compact }) {
         .vq-footer-about p {
           max-width: 320px;
           margin: 20px 0 0;
-          color: #000000;
+          color: #d3c8ee;
           font-size: 14px;
           font-weight: 500;
           line-height: 1.65;
@@ -103,7 +102,7 @@ export default function Footer({ compact }) {
 
         .vq-footer-col h3 {
           margin: 0 0 20px;
-          color: #000000;
+          color: #ffffff;
           font-size: 16px;
           font-weight: 700;
           line-height: 1.2;
@@ -113,9 +112,10 @@ export default function Footer({ compact }) {
           content: "";
           display: block;
           width: 36px;
-          height: 4px;
+          height: 3px;
           margin-top: 10px;
-          background: #3b82f6;
+          border-radius: 999px;
+          background: #f0719b;
         }
 
         .vq-footer-links {
@@ -128,21 +128,20 @@ export default function Footer({ compact }) {
           display: inline-flex;
           align-items: center;
           align-self: flex-start;
-          color: #000000;
+          color: #d3c8ee;
           font-size: 14px;
           font-weight: 500;
           text-decoration: none;
-          border: 2px solid transparent;
+          border: 1px solid transparent;
           border-radius: 8px;
           padding: 6px 12px;
           margin-left: -12px;
-          transition: background-color 0.15s ease, border-color 0.15s ease;
+          transition: color 0.18s ease, background-color 0.18s ease;
         }
 
         .vq-footer-link:hover {
-          background: #3b82f6;
-          border-color: #000000;
-          color: #000000;
+          background: rgba(255, 255, 255, 0.08);
+          color: #ffffff;
         }
 
         .vq-footer-contact {
@@ -155,7 +154,7 @@ export default function Footer({ compact }) {
           display: flex;
           align-items: center;
           gap: 10px;
-          color: #000000;
+          color: #d3c8ee;
           font-size: 14px;
           font-weight: 500;
           line-height: 1.5;
@@ -168,13 +167,13 @@ export default function Footer({ compact }) {
           width: 24px;
           height: 24px;
           flex-shrink: 0;
-          color: #000000;
+          color: #d3c8ee;
         }
 
         .vq-footer-contact-text {
           padding: 6px 12px;
           margin-left: -12px;
-          border: 2px solid transparent;
+          border: 1px solid transparent;
         }
 
         .vq-footer-socials {
@@ -186,33 +185,33 @@ export default function Footer({ compact }) {
           align-items: center;
           justify-content: center;
           padding: 8px 18px;
-          border: 3px solid #000000;
-          border-radius: 10px;
-          background: #ffffff;
-          color: #000000;
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          border-radius: 12px;
+          background: transparent;
+          color: #ffffff;
           font-size: 14px;
           font-weight: 700;
           text-decoration: none;
-          box-shadow: 3px 3px 0 #000000;
-          transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+          transition: background-color 0.18s ease, border-color 0.18s ease,
+            transform 0.18s ease;
           cursor: pointer;
         }
 
         .vq-footer-github:hover {
-          background: #facc15;
-          transform: translate(2px, 2px);
-          box-shadow: 1px 1px 0 #000000;
+          background: #6d3fd1;
+          border-color: #6d3fd1;
+          color: #ffffff;
+          transform: translateY(-1px);
         }
 
         .vq-footer-github:active {
-          transform: translate(3px, 3px);
-          box-shadow: none;
+          transform: translateY(0);
         }
 
         .vq-footer-bottom {
-          background: #111111;
-          border-top: 3px solid #000000;
-          color: #ffffff;
+          background: #150d29;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
+          color: #d3c8ee;
         }
 
         .vq-footer-bottom-inner {
@@ -225,7 +224,7 @@ export default function Footer({ compact }) {
 
         .vq-footer-bottom p {
           margin: 0;
-          color: #ffffff;
+          color: #d3c8ee;
           font-size: 13px;
           font-weight: 500;
         }

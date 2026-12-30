@@ -18,7 +18,7 @@ async function parseErrorMessage(res, fallbackMessage) {
 }
 
 export async function createAlertApi(noticeId, alertDate, signal) {
-  const res = await authFetch("/alert/", {
+  const res = await authFetch("/api/alert/", {
     method: "POST",
     body: JSON.stringify({
       notice: noticeId,
@@ -37,7 +37,7 @@ export async function createAlertApi(noticeId, alertDate, signal) {
 }
 
 export async function fetchMyAlertsApi(signal) {
-  const res = await authFetch("/myAlert/", {
+  const res = await authFetch("/api/myAlert/", {
     method: "GET",
     signal,
   });
@@ -52,7 +52,7 @@ export async function fetchMyAlertsApi(signal) {
 }
 
 export async function deleteAlertApi(alertId, signal) {
-  const res = await authFetch(`/deleteAlert/${encodeURIComponent(alertId)}/`, {
+  const res = await authFetch(`/api/deleteAlert/${encodeURIComponent(alertId)}/`, {
     method: "DELETE",
     signal,
   });

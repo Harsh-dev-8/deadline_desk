@@ -15,12 +15,12 @@ from rest_framework_simplejwt.tokens import AccessToken
 from apps.accounts.models import User
 from apps.notices.models import EmailAlert, Notice
 
-CREATE_ALERT_URL = "/alert/"
-MY_ALERTS_URL = "/myAlert/"
+CREATE_ALERT_URL = "/api/alert/"
+MY_ALERTS_URL = "/api/myAlert/"
 
 
 def _delete_alert_url(pk):
-    return f"/deleteAlert/{pk}/"
+    return f"/api/deleteAlert/{pk}/"
 
 
 @pytest.fixture

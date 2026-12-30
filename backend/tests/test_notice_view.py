@@ -15,7 +15,7 @@ from rest_framework_simplejwt.tokens import AccessToken
 from apps.accounts.models import User
 from apps.notices.models import Notice
 
-NOTICE_URL = "/notice/"
+NOTICE_URL = "/api/notice/"
 
 @pytest.fixture
 def api_client():
