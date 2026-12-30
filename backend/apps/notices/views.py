@@ -24,7 +24,7 @@ class NoticeAPIView(generics.ListAPIView):
 
 class NoticeDescriptionAPIView(generics.RetrieveAPIView):
     throttle_classes = []
-    queryset = Description.objects.select_related("notice")
+    queryset = Description.objects.all()
     serializer_class = DescriptionSerializer
     permission_classes = [IsAuthenticated]
     lookup_field = "notice_id"
@@ -37,7 +37,6 @@ class AlertAlreadyExists(APIException):
     default_code = "alert_exists"
 
 class EmailAlertCreateAPIView(generics.CreateAPIView):
-    queryset = EmailAlert.objects.all()
     serializer_class = EmailAlertSerializer
     permission_classes = [IsAuthenticated]
 
@@ -52,15 +51,19 @@ class EmailAlertListAPIView(generics.ListAPIView):
     serializer_class = EmailAlertSerializer
 
     def get_queryset(self):
-        queryset = EmailAlert.objects.filter(user=self.request.user).order_by("alert_date")
-        return queryset
+        return (
+            EmailAlert.objects.filter(user=self.request.user)
+            .select_related("notice")
+            .order_by("alert_date")
+        )
 
 class EmailAlertDeleteAPIView(generics.DestroyAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        queryset = EmailAlert.objects.filter(user=self.request.user)
-        return queryset
+        return (
+            EmailAlert.objects.filter(user=self.request.user)
+        )
 
 class ContactRateThrottle(AnonRateThrottle):
     rate = "5/hour"
