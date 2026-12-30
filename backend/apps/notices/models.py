@@ -44,7 +44,21 @@ class Description(models.Model):
 
     @override
     def __str__(self):
-        return self.notice
+        return self.notice.title
+
+
+class Deadline(models.Model):
+    title = models.CharField(max_length=200)
+    subtitle = models.CharField(max_length=300)
+    last_date = models.DateField()
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ("last_date", "id")
+
+    @override
+    def __str__(self):
+        return self.title
 
 class EmailAlert(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
@@ -63,3 +77,17 @@ class EmailAlert(models.Model):
     @override
     def __str__(self):
         return self.notice.title
+
+
+class Deadline(models.Model):
+    title = models.CharField(max_length=200)
+    subtitle = models.CharField(max_length=300)
+    last_date = models.DateField()
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ("last_date", "id")
+
+    @override
+    def __str__(self):
+        return self.title

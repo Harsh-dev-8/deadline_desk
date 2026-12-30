@@ -1,11 +1,11 @@
-/* Set Email Alert Side Panel (Neobrutalism) */
+/* Set Email Alert Side Panel (Plum Theme) */
 
 .dd-alert-panel {
   flex: 0 0 300px;
   width: 300px;
-  background: #fef9c3;
-  border-left: 3px solid #000000;
-  padding: 20px;
+  background: #f9f7fd;
+  border-left: 1px solid #e8e1f5;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -15,11 +15,11 @@
 
 .dd-alert-panel__title {
   margin: 0;
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #000000;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1d1236;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 
 .dd-alert-panel__field {
@@ -31,51 +31,58 @@
 .dd-alert-panel__label {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #000000;
+  color: #635a7c;
 }
 
 .dd-alert-panel__input {
   width: 100%;
-  padding: 9px 10px;
+  height: 42px;
+  padding: 0 12px;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  color: #000000;
+  color: #1d1236;
   background: #ffffff;
-  border: 3px solid #000000;
-  border-radius: 8px;
-  box-shadow: 3px 3px 0 #000000;
+  border: 1px solid #e8e1f5;
+  border-radius: 12px;
   box-sizing: border-box;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .dd-alert-panel__input:focus {
   outline: none;
-  background: #eff6ff;
+  border-color: #6d3fd1;
+  box-shadow: 0 0 0 3px rgba(109, 63, 209, 0.18);
 }
 
 .dd-alert-panel__btn {
   margin-top: 4px;
-  padding: 10px 14px;
+  height: 44px;
+  padding: 0 16px;
   font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: 0.92rem;
+  font-weight: 700;
   color: #ffffff;
-  background: #2563eb;
-  border: 3px solid #000000;
-  border-radius: 8px;
-  box-shadow: 4px 4px 0 #000000;
+  background: #6d3fd1;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px -4px rgba(109, 63, 209, 0.32);
   cursor: pointer;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
 .dd-alert-panel__btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 #000000;
+  background: #5e33bd;
+  transform: translateY(-1px);
 }
 
 .dd-alert-panel__btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #000000;
+  transform: translateY(0);
+}
+
+.dd-alert-panel__btn:focus-visible {
+  outline: 2px solid #6d3fd1;
+  outline-offset: 2px;
 }
 
 .dd-alert-panel__btn:disabled {
@@ -85,33 +92,33 @@
 
 .dd-alert-panel__status {
   padding: 10px 12px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  border: 3px solid #000000;
-  border-radius: 8px;
-  box-shadow: 3px 3px 0 #000000;
+  font-size: 0.86rem;
+  font-weight: 600;
+  border: 1px solid #e8e1f5;
+  border-radius: 12px;
 }
 
 .dd-alert-panel__status--error {
-  background: #fee2e2;
+  border-color: #fecaca;
+  background: #fef2f2;
   color: #991b1b;
 }
 
 .dd-alert-panel__status--success {
-  background: #dcfce7;
+  border-color: #bbf7d0;
+  background: #f0fdf4;
   color: #166534;
 }
 
 .dd-alert-panel__set-badge {
-  padding: 14px 16px;
-  font-size: 1rem;
-  font-weight: 800;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
   text-align: center;
-  color: #000000;
-  background: #bbf7d0;
-  border: 3px solid #000000;
-  border-radius: 10px;
-  box-shadow: 4px 4px 0 #000000;
+  color: #14532d;
+  background: #dcf3e6;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
 }
 
 @media (max-width: 768px) {
@@ -119,6 +126,12 @@
     flex: none;
     width: 100%;
     border-left: none;
-    border-top: 3px solid #000000;
+    border-top: 1px solid #e8e1f5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-alert-panel * {
+    transition: none !important;
   }
 }

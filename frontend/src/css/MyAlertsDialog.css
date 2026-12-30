@@ -1,21 +1,22 @@
-/* My Alerts Dialog (Neobrutalism) */
+/* My Alerts Dialog (Plum Theme) */
 
 dialog.dd-alerts-dialog {
   width: min(640px, 94vw);
   max-width: 94vw;
   max-height: 82vh;
   padding: 0;
-  border: 3px solid #000000;
-  border-radius: 14px;
-  box-shadow: 8px 8px 0 #000000;
+  border: 1px solid #e8e1f5;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -12px rgba(29, 18, 54, 0.25);
   background: #ffffff;
-  color: #000000;
-  font-family: inherit;
+  color: #1d1236;
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
   overflow: hidden;
 }
 
 dialog.dd-alerts-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(21, 13, 41, 0.55);
 }
 
 dialog.dd-alerts-dialog[open] {
@@ -23,41 +24,51 @@ dialog.dd-alerts-dialog[open] {
   flex-direction: column;
 }
 
+.dd-alerts-dialog :focus-visible {
+  outline: 2px solid #f0719b;
+  outline-offset: 2px;
+}
+
 .dd-alerts-dialog__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
-  background: #facc15;
-  border-bottom: 3px solid #000000;
+  padding: 18px 22px;
+  background: #1d1236;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .dd-alerts-dialog__title {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .dd-alerts-dialog__close {
-  width: 36px;
-  height: 36px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
   font-family: inherit;
   font-size: 1rem;
-  font-weight: 800;
-  background: #ffffff;
-  color: #000000;
-  border: 3px solid #000000;
-  border-radius: 8px;
-  box-shadow: 3px 3px 0 #000000;
+  font-weight: 700;
+  background: transparent;
+  color: #d3c8ee;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
   cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
 .dd-alerts-dialog__close:hover {
-  background: #fee2e2;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 .dd-alerts-dialog__body {
-  padding: 20px;
+  padding: 20px 22px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -66,31 +77,35 @@ dialog.dd-alerts-dialog[open] {
 
 .dd-alerts-dialog__status {
   padding: 12px 14px;
-  font-weight: 700;
-  border: 3px solid #000000;
-  border-radius: 10px;
-  box-shadow: 3px 3px 0 #000000;
-  background: #dbeafe;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid #e8e1f5;
+  border-radius: 12px;
+  background: #f3effc;
+  color: #1d1236;
 }
 
 .dd-alerts-dialog__status--error {
-  background: #fee2e2;
+  border-color: #fecaca;
+  background: #fef2f2;
   color: #991b1b;
 }
 
 .dd-alerts-dialog__status--success {
-  background: #dcfce7;
+  border-color: #bbf7d0;
+  background: #f0fdf4;
   color: #166534;
 }
 
 .dd-alerts-dialog__empty {
-  padding: 24px;
+  padding: 28px 20px;
   text-align: center;
-  font-size: 1rem;
-  font-weight: 700;
-  background: #f8fafc;
-  border: 3px dashed #000000;
-  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #635a7c;
+  background: #f9f7fd;
+  border: 1px dashed #d6cceb;
+  border-radius: 14px;
 }
 
 .dd-alerts-dialog__list {
@@ -99,7 +114,7 @@ dialog.dd-alerts-dialog[open] {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .dd-alerts-dialog__item {
@@ -108,10 +123,15 @@ dialog.dd-alerts-dialog[open] {
   justify-content: space-between;
   gap: 14px;
   padding: 14px 16px;
-  background: #eff6ff;
-  border: 3px solid #000000;
-  border-radius: 10px;
-  box-shadow: 4px 4px 0 #000000;
+  background: #f9f7fd;
+  border: 1px solid #e8e1f5;
+  border-radius: 14px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.dd-alerts-dialog__item:hover {
+  background: #f3effc;
+  border-color: #d6cceb;
 }
 
 .dd-alerts-dialog__info {
@@ -122,33 +142,36 @@ dialog.dd-alerts-dialog[open] {
 }
 
 .dd-alerts-dialog__notice-title {
-  font-size: 0.98rem;
-  font-weight: 800;
-  color: #000000;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #1d1236;
 }
 
 .dd-alerts-dialog__meta {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #1e293b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #635a7c;
 }
 
 .dd-alerts-dialog__remove-btn {
   flex-shrink: 0;
   padding: 8px 14px;
   font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-size: 0.85rem;
+  font-weight: 700;
   background: #ffffff;
-  color: #000000;
-  border: 3px solid #000000;
-  border-radius: 8px;
-  box-shadow: 3px 3px 0 #000000;
+  color: #1d1236;
+  border: 1px solid #e8e1f5;
+  border-radius: 10px;
   cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease,
+    color 0.16s ease;
 }
 
 .dd-alerts-dialog__remove-btn:hover:not(:disabled) {
-  background: #fee2e2;
+  background: #fde2ec;
+  border-color: #f0719b;
+  color: #7a1c42;
 }
 
 .dd-alerts-dialog__remove-btn:disabled {
@@ -163,6 +186,12 @@ dialog.dd-alerts-dialog[open] {
   }
 
   .dd-alerts-dialog__remove-btn {
-    width: 100%;
+    align-self: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.dd-alerts-dialog * {
+    transition: none !important;
   }
 }

@@ -1,98 +1,46 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import baseUrl from "../scripts/baseUrl";
+import githubStarVideo from "../../assets/github_star-no-watermark.mp4";
 import "../css/Home.css";
 
-const PLACEHOLDER_DEADLINES = [
-  {
-    title: "Re-registration for January 2027 Session",
-    status: "Portal is open now",
-    daysLeft: 18,
-  },
-  {
-    title: "TEE Exam Form (Dec 2026)",
-    status: "Last date to apply is 20 Dec 2026",
-    daysLeft: 3,
-  },
-  {
-    title: "Assignment Submission",
-    status: "Submit at your study centre",
-    daysLeft: 9,
-  },
-];
-
-const PLACEHOLDER_NOTICES = [
-  {
-    title: "TEE Exam Form for December 2026 Session",
-    issuer: "IGNOU Headquarters",
-    category: "Notification",
-    posted: "10 Dec 2026",
-  },
-  {
-    title: "Assignment Submission Guidelines for January 2027 Session",
-    issuer: "Regional Centre Delhi 1",
-    category: "Announcement",
-    posted: "8 Dec 2026",
-  },
-  {
-    title: "Re-registration for January 2027 Session Begins",
-    issuer: "IGNOU Headquarters",
-    category: "Notification",
-    posted: "5 Dec 2026",
-  },
-  {
-    title: "Practical Examination Schedule for BCA and MCA Programmes",
-    issuer: "Regional Centre Karnal",
-    category: "Announcement",
-    posted: "28 Nov 2026",
-  },
-  {
-    title: "Hall Ticket Download for TEE December 2026",
-    issuer: "IGNOU Headquarters",
-    category: "Notification",
-    posted: "24 Nov 2026",
-  },
-];
+const BASE = (baseUrl.baseURL || "").replace(/\/+$/, "");
 
 const PLACEHOLDER_STEPS = [
   {
-    number: 1,
-    tone: "blue",
-    title: "We read the notices",
-    text: "Our scraper checks the official IGNOU pages for new circulars.",
+    number: "01",
+    title: "We collect notices",
+    text: "From official IGNOU pages.",
   },
   {
-    number: 2,
-    tone: "yellow",
-    title: "We put them in one list",
-    text: "Every notice is sorted by date and category in one table.",
+    number: "02",
+    title: "We highlight deadlines",
+    text: "Urgent dates get their own section.",
   },
   {
-    number: 3,
-    tone: "green",
+    number: "03",
     title: "You check one place",
-    text: "Open DeadlineDesk, search your exam, and see what is due.",
+    text: "Search notices and see what is due.",
   },
 ];
 
 const PLACEHOLDER_FAQS = [
   {
-    question: "Where do the notices come from?",
-    answer: "From the official IGNOU pages and regional centre pages.",
+    question: "Is this an official IGNOU site?",
+    answer:
+      "No. DeadlineDesk is not run by IGNOU. Always confirm dates on the official IGNOU website.",
   },
   {
-    question: "How often does it update?",
-    answer: "[PLACEHOLDER: I will write the real answer.]",
+    question: "Where do the notices and dates come from?",
+    answer:
+      "Notices are collected from official IGNOU pages. Urgent deadlines are added by hand.",
   },
   {
     question: "Is it free?",
-    answer: "Yes. You can read every notice without paying.",
-  },
-  {
-    question: "I found a wrong date. What do I do?",
-    answer: "Send us a message using the help form below.",
+    answer: "Yes. It's completely free.",
   },
 ];
 
-/* Placeholder URL — replace with the real repository URL later. */
 const PLACEHOLDER_GITHUB_URL = "https://github.com/Harsh-dev-8/deadline_desk";
 
 /* Colour rule: 5 days or fewer = red, 6–14 days = yellow, more = green. */
@@ -103,9 +51,116 @@ function deadlineTone(daysLeft) {
 }
 
 export default function Home() {
-  const nextDeadlines = [...PLACEHOLDER_DEADLINES].sort(
-    (a, b) => a.daysLeft - b.daysLeft,
-  );
+  const [deadlines, setDeadlines] = useState([]);
+  const [deadlinesLoading, setDeadlinesLoading] = useState(true);
+  const [deadlinesError, setDeadlinesError] = useState("");
+  const [stepsVisible, setStepsVisible] = useState(false);
+  const stepsRef = useRef(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState(null);
+  const [contactLoading, setContactLoading] = useState(false);
+  const [contactError, setContactError] = useState("");
+  const [contactSuccess, setContactSuccess] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchDeadlines() {
+      setDeadlinesLoading(true);
+      setDeadlinesError("");
+      try {
+        const res = await fetch(`${BASE}/api/deadlines/`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) {
+          throw new Error("Failed to load deadlines.");
+        }
+        const data = await res.json();
+        setDeadlines(Array.isArray(data) ? data : []);
+      } catch (err) {
+        if (err.name === "AbortError") return;
+        setDeadlinesError(err.message || "Failed to load deadlines.");
+      } finally {
+        if (!controller.signal.aborted) {
+          setDeadlinesLoading(false);
+        }
+      }
+    }
+
+    fetchDeadlines();
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const el = stepsRef.current;
+    if (
+      !el ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setStepsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStepsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleContactSubmit = async (event) => {
+    event.preventDefault();
+    setContactError("");
+    setContactSuccess("");
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const email = String(formData.get("email") || "").trim();
+    const subject = String(formData.get("subject") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!email || !subject || !message) {
+      setContactError("Please fill in your email, subject, and message.");
+      return;
+    }
+
+    setContactLoading(true);
+    try {
+      // Backend endpoint to implement: POST /api/contact/
+      const res = await fetch(`${BASE}/api/contact/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, subject, message }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(
+          data.detail || data.message || "Failed to send message. Please try again."
+        );
+      }
+
+      setContactSuccess("Message sent! We will reply within 2 days.");
+      form.reset();
+    } catch (err) {
+      setContactError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setContactLoading(false);
+    }
+  };
+
+  const formatDaysLeft = (daysLeft) => {
+    if (daysLeft === 0) return "Today";
+    if (daysLeft === 1) return "1 day left";
+    return `${daysLeft} days left`;
+  };
 
   return (
     <main className="dd-home">
@@ -124,87 +179,63 @@ export default function Home() {
                 shows you what is due next, in one place.
               </p>
               <div className="dd-home__actions">
-                <Link to="/notice" className="dd-home__btn">
-                  See active deadlines
-                </Link>
                 <Link
                   to="/notice"
-                  className="dd-home__btn dd-home__btn--white"
+                  className="dd-home__btn"
+                  style={{ color: "#ffffff" }}
                 >
-                  Read latest notices
+                  See all notices
                 </Link>
               </div>
             </div>
 
             <div>
-              <h2 className="dd-home__next-title">Next deadlines</h2>
-              <ul className="dd-home__deadline-list">
-                {nextDeadlines.map((deadline) => (
-                  <li
-                    key={deadline.title}
-                    className={`dd-home__deadline-card ${deadlineTone(deadline.daysLeft)}`}
-                  >
+              <h2 className="dd-home__next-title">
+                <span className="dd-home__flame" aria-hidden="true">🔥</span>{" "}
+                Hot &amp; Urgent Deadlines
+              </h2>
+              {deadlinesLoading ? (
+                <p className="dd-home__deadline-status">Loading deadlines...</p>
+              ) : deadlinesError ? (
+                <p className="dd-home__deadline-status">{deadlinesError}</p>
+              ) : deadlines.length === 0 ? (
+                <ul className="dd-home__deadline-list">
+                  <li className="dd-home__deadline-card is-open">
                     <div className="dd-home__deadline-info">
                       <h3 className="dd-home__deadline-title">
-                        {deadline.title}
+                        No urgent deadlines right now.
                       </h3>
                       <p className="dd-home__deadline-status">
-                        {deadline.status}
+                        Check back soon for upcoming dates.
                       </p>
                     </div>
-                    <span className="dd-home__days-pill">
-                      {deadline.daysLeft}{" "}
-                      {deadline.daysLeft === 1 ? "day" : "days"}
-                    </span>
                   </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Latest notices */}
-        <section className="dd-home__section" id="notices">
-          <div className="dd-home__section-head">
-            <div>
-              <h2 className="dd-home__section-title">Latest notices</h2>
-              <p className="dd-home__subtitle">
-                Recent circulars and announcements from IGNOU, in one place.
-              </p>
-            </div>
-            <Link to="/notice" className="dd-home__btn">
-              View all notices
-            </Link>
-          </div>
-
-          <div className="dd-home__table-card">
-            <div className="dd-home__table-wrap">
-              <table className="dd-home__table">
-                <thead>
-                  <tr>
-                    <th scope="col">Title</th>
-                    <th scope="col">Issuer</th>
-                    <th scope="col">Category</th>
-                    <th scope="col">Posted</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {PLACEHOLDER_NOTICES.map((notice) => (
-                    <tr key={notice.title}>
-                      <td className="dd-home__table-title">{notice.title}</td>
-                      <td>{notice.issuer}</td>
-                      <td>
-                        <span
-                          className={`dd-home__tag dd-home__tag--${notice.category.toLowerCase()}`}
-                        >
-                          {notice.category}
-                        </span>
-                      </td>
-                      <td>{notice.posted}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                </ul>
+              ) : (
+                <ul className="dd-home__deadline-list">
+                  {deadlines.map((deadline, index) => {
+                    const tone = ["is-urgent", "is-soon", "is-open"][index % 3];
+                    return (
+                    <li
+                      key={deadline.id}
+                      className={`dd-home__deadline-card dd-home__deadline-card--hot ${tone}`}
+                    >
+                      <div className="dd-home__deadline-info">
+                        <h3 className="dd-home__deadline-title">
+                          {deadline.title}
+                        </h3>
+                        <p className="dd-home__deadline-status">
+                          {deadline.subtitle}
+                        </p>
+                      </div>
+                      <span className="dd-home__days-pill">
+                        {formatDaysLeft(deadline.days_left)}
+                      </span>
+                    </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
           </div>
         </section>
@@ -217,11 +248,15 @@ export default function Home() {
               Three steps from scattered pages to one clear list.
             </p>
           </div>
-          <div className="dd-home__steps-grid">
-            {PLACEHOLDER_STEPS.map((step) => (
+          <div
+            ref={stepsRef}
+            className={`dd-home__steps-grid${stepsVisible ? " is-visible" : ""}`}
+          >
+            {PLACEHOLDER_STEPS.map((step, index) => (
               <article
                 key={step.number}
-                className={`dd-home__step-card dd-home__step-card--${step.tone}`}
+                className="dd-home__step-card"
+                style={{ "--step-delay": `${index * 110}ms` }}
               >
                 <p className="dd-home__step-number">{step.number}</p>
                 <h3 className="dd-home__step-title">{step.title}</h3>
@@ -231,22 +266,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Why I built this */}
-        <section className="dd-home__section">
-          <div className="dd-home__why-card">
-            <h2 className="dd-home__why-title">Why I built this</h2>
-            <p className="dd-home__why-text">
-              I am an IGNOU student, and I missed my TEE exam form because the
-              notice was buried in an old page. I built DeadlineDesk so no
-              other student has to go through that.
-            </p>
-          </div>
-        </section>
-
-        {/* 5. Questions students ask */}
+        {/* 5. Common questions */}
         <section className="dd-home__section" id="faqs">
           <div className="dd-home__section-heading">
-            <h2 className="dd-home__section-title">Questions students ask</h2>
+            <h2 className="dd-home__section-title">Common questions</h2>
             <p className="dd-home__subtitle">
               Quick answers about where notices come from and how this site
               works.
@@ -259,84 +282,143 @@ export default function Home() {
           </p>
 
           <div className="dd-home__faq-list">
-            {PLACEHOLDER_FAQS.map((faq) => (
-              <details key={faq.question} className="dd-home__faq-item">
-                <summary className="dd-home__faq-question">
-                  {faq.question}
-                </summary>
-                <p className="dd-home__faq-answer">{faq.answer}</p>
-              </details>
-            ))}
+            {PLACEHOLDER_FAQS.map((faq, index) => {
+              const isOpen = openFaqIndex === index;
+              return (
+                <div
+                  key={faq.question}
+                  className={`dd-home__faq-item${isOpen ? " is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="dd-home__faq-question"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setOpenFaqIndex(isOpen ? null : index)
+                    }
+                  >
+                    <span>{faq.question}</span>
+                    <span className="dd-home__faq-icon" aria-hidden="true">
+                      +
+                    </span>
+                  </button>
+                  <div className="dd-home__faq-panel">
+                    <div className="dd-home__faq-panel-inner">
+                      <p className="dd-home__faq-answer">{faq.answer}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
+
+          <p className="dd-home__faq-footer">
+            Found something wrong?{" "}
+            <a href="#help" className="dd-home__faq-link">
+              Tell us
+            </a>
+          </p>
         </section>
 
         {/* 6. Need help? */}
         <section className="dd-home__section" id="help">
-          <div className="dd-home__help-grid">
-            <div>
+          <div className="dd-home__help-card">
+            <div className="dd-home__help-content">
               <h2 className="dd-home__section-title">Need help?</h2>
               <p className="dd-home__help-text">
                 Found a problem, a wrong date, or have an idea? Send us a
-                message. We usually reply within 2 days.
+                message. We usually reply within 1-2 days.
               </p>
             </div>
 
-            <div className="dd-home__form-card">
-              {/* TODO: connect to backend
-                  Error state: add class `dd-home__input--error` to a field and
-                  render a `dd-home__field-error` message below it.
-                  Success state: render a `dd-home__form-success` message.
-                  The Send button stays disabled-ready via the `:disabled`
-                  styles on `dd-home__btn`. */}
-              <form className="dd-home__form">
-                <div className="dd-home__field">
-                  <label className="dd-home__label" htmlFor="home-contact-email">
-                    Your email
-                  </label>
-                  <input
-                    className="dd-home__input"
-                    id="home-contact-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="name@example.com"
-                  />
-                </div>
+            <form className="dd-home__form" onSubmit={handleContactSubmit}>
+            <div className="dd-home__field">
+              <label className="dd-home__label" htmlFor="home-contact-email">
+                Your email
+              </label>
+              <input
+                className="dd-home__input"
+                id="home-contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="name@example.com"
+                required
+              />
+            </div>
 
-                <div className="dd-home__field">
-                  <label className="dd-home__label" htmlFor="home-contact-subject">
-                    Subject
-                  </label>
-                  <input
-                    className="dd-home__input"
-                    id="home-contact-subject"
-                    name="subject"
-                    type="text"
-                  />
-                </div>
+            <div className="dd-home__field">
+              <label className="dd-home__label" htmlFor="home-contact-subject">
+                Subject
+              </label>
+              <input
+                className="dd-home__input"
+                id="home-contact-subject"
+                name="subject"
+                type="text"
+                required
+              />
+            </div>
 
-                <div className="dd-home__field">
-                  <label className="dd-home__label" htmlFor="home-contact-message">
-                    Message
-                  </label>
-                  <textarea
-                    className="dd-home__input dd-home__textarea"
-                    id="home-contact-message"
-                    name="message"
-                    rows={6}
-                  />
-                </div>
+            <div className="dd-home__field">
+              <label className="dd-home__label" htmlFor="home-contact-message">
+                Message
+              </label>
+              <textarea
+                className="dd-home__input dd-home__textarea"
+                id="home-contact-message"
+                name="message"
+                rows={6}
+                required
+              />
+            </div>
 
-                <button
-                  type="button"
-                  className="dd-home__btn dd-home__btn--blue dd-home__send-btn"
-                >
-                  Send message
-                </button>
+            {contactError && (
+              <p
+                role="alert"
+                style={{
+                  margin: 0,
+                  padding: "10px 14px",
+                  borderRadius: "12px",
+                  border: "1px solid #fecaca",
+                  background: "#fef2f2",
+                  color: "#991b1b",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                }}
+              >
+                {contactError}
+              </p>
+            )}
+
+            {contactSuccess && (
+              <p
+                role="status"
+                style={{
+                  margin: 0,
+                  padding: "10px 14px",
+                  borderRadius: "12px",
+                  border: "1px solid #bbf7d0",
+                  background: "#f0fdf4",
+                  color: "#166534",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                }}
+              >
+                {contactSuccess}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={contactLoading}
+              className="dd-home__btn dd-home__btn--blue dd-home__send-btn"
+            >
+              {contactLoading ? "Sending..." : "Send message"}
+            </button>
               </form>
             </div>
-          </div>
-        </section>
+          </section>
 
         {/* 7. GitHub star guide */}
         <section className="dd-home__section">
@@ -369,15 +451,15 @@ export default function Home() {
               </div>
 
               <div className="dd-home__screenshots">
-                {/* TODO: swap each placeholder box for an <img> tag, e.g.
-                    <img src="..." alt="Screenshot 1: ..." /> — the
-                    `.dd-home__screenshot img` styles already fit images
-                    into the box with object-fit: contain. */}
                 <div className="dd-home__screenshot">
-                  <span>Screenshot 1</span>
-                </div>
-                <div className="dd-home__screenshot">
-                  <span>Screenshot 2</span>
+                  <video
+                    src={githubStarVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    aria-label="DeadlineDesk GitHub star demo"
+                  />
                 </div>
               </div>
             </div>

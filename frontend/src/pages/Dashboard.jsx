@@ -42,7 +42,7 @@ function formatDate(dateStr) {
 
 function getNoticeEndpoint() {
   const base = (baseUrl.baseURL || "").trim().replace(/\/+$/, "");
-  return `${base}/notice/`;
+  return `${base}/api/notice/`;
 }
 
 function resolveNoticeUrl(url) {
